@@ -1,0 +1,346 @@
+<div epago-identifier="payment-wrapper">
+  <div epago-identifier="payment-form-container" class="not-printable">
+    <div epago-identifier="epago-body">
+      <div epago-container="form">
+        <form action="">
+          <div epago-container="section-internet-purchases-alert">
+            <div epago-identifier="internet-purchases-alert">
+              🔒 Verifica que tus 'compras por internet' estén activas.
+            </div>
+          </div>
+          <div epago-container="section-form-cardlist" class="visible">
+            <div epago-container="label-card-cardlist">
+              {{FORM.INPUTS.CARDLIST-LABEL}}
+            </div>
+            <div epago-container="field-card-list">
+              <select epago-identifier="card-list">
+                <option value="new-card">Ingresar nueva tarjeta</option>
+              </select>
+            </div>
+            <div epago-identifier="error-displayer-wrapper">
+              <div epago-identifier="error-displayer-field-cardlist"></div>
+            </div>
+          </div>
+          <div epago-container="form-new-card">
+            <div epago-container="section-form-cardnumber">
+              <div epago-container="label-card-cardnumber">
+                {{FORM.INPUTS.CARDNUMBER-LABEL}}
+              </div>
+              <div epago-container="section-form-cvv-hint">
+                <div epago-identifier="dynamic-cvv-hint">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6c757d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Ingresa el <strong>CVV dinámico</strong> que aparece en la app de tu banco.
+                </div>
+              </div>
+              <div epago-container="field-card-number">
+                <input
+                  type="tel"
+                  value=""
+                  epago-identifier="card-number"
+                  maxlength="19"
+                  placeholder="{{FORM.INPUTS.CARDNUMBER-PLACEHOLDER}}"
+                />
+              </div>
+              <div epago-identifier="card-viewer">
+                <div epago-identifier="card-brands">
+                  <div epago-container="card-brands">
+                    <div epago-container="brand-VISA" class="visible"></div>
+                    <div epago-container="brand-MSCD" class="visible"></div>
+                    <div epago-container="brand-AMEX" class="visible"></div>
+                    <div epago-container="brand-DINC" class="visible"></div>
+                    <div epago-container="clear-float"></div>
+                  </div>
+                </div>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div epago-identifier="error-displayer-field-cardnumber"></div>
+              </div>
+            </div>
+            <div epago-container="section-form-expirationdate">
+              <div epago-container="label-card-expirationdate">
+                {{FORM.INPUTS.EXPIRATIONDATE-LABEL}}
+              </div>
+              <div epago-container="field-expiration-date">
+                <input
+                  type="tel"
+                  value=""
+                  epago-identifier="expiration-date"
+                  placeholder="{{FORM.INPUTS.EXPIRATIONDATE-PLACEHOLDER}}"
+                  maxlength="5"
+                />
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div
+                  epago-identifier="error-displayer-field-expirationdate"
+                ></div>
+              </div>
+            </div>
+            <div epago-container="section-form-securitycode">
+              <div epago-container="label-card-securitycode">
+                {{FORM.INPUTS.SECURITYCODE-LABEL}}
+              </div>
+              <div epago-container="field-security-code">
+                <input
+                  type="password"
+                  value=""
+                  epago-identifier="security-code"
+                  placeholder="{{FORM.INPUTS.SECURITYCODE-PLACEHOLDER}}"
+                  maxlength="3"
+                />
+                <div epago-identifier="eye-button">
+                  <div epago-identifier="eye-icon" class="close"></div>
+                </div>
+                <div epago-identifier="tooltip-securitycode">
+                  <div epago-identifier="tooltip-securitycode-text">
+                    Escribe tu codigo cvv
+                  </div>
+                  <div epago-identifier="tooltip-securitycode-img"></div>
+                </div>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div
+                  epago-identifier="error-displayer-field-securitycode"
+                ></div>
+              </div>
+            </div>
+            <div epago-container="section-form-alias" class="hidden">
+              <div epago-container="label-card-alias">
+                {{FORM.INPUTS.ALIAS-LABEL}}
+              </div>
+              <div epago-container="field-alias">
+                 <input
+                   type="text"
+                   value=""
+                   epago-identifier="alias"
+                   maxlength="12"
+                 />
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div epago-identifier="error-displayer-field-alias"></div>
+              </div>
+            </div>
+            <div epago-container="section-form-cardholder">
+              <div epago-container="label-card-cardholder">
+                {{FORM.INPUTS.CARDHOLDERNAME-LABEL}}
+              </div>
+              <div epago-container="field-cardholder-name">
+                <input
+                  type="text"
+                  value=""
+                  epago-identifier="cardholder-name"
+                  maxlength="25"
+                  oninput="this.value = this.value.replace(/[^a-z A-ZÀ-ÿ\u00f1\u00d1]/g, '');"
+                />
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div
+                  epago-identifier="error-displayer-field-cardholdername"
+                ></div>
+              </div>
+            </div>
+            <div epago-container="section-form-savecard" class="visible">
+              <div epago-container="field-card-savecard">
+                <input
+                  type="checkbox"
+                  epago-identifier="save-card"
+                  id="save-card"
+                  name="save-card"
+                />
+                <label for="save-card">Guardar esta tarjeta</label>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div epago-identifier="error-displayer-field-savecard"></div>
+              </div>
+            </div>
+          </div>
+          <div epago-container="form-saved-card">
+            <div epago-container="section-delete-button" class="not-printable">
+              <div epago-identifier="delete-button">Eliminar tarjeta</div>
+            </div>
+            <div epago-container="section-form-securitycode">
+              <div epago-container="label-card-securitycode">
+                {{FORM.INPUTS.SECURITYCODE-LABEL}}
+              </div>
+              <div epago-container="field-security-code-savedcard">
+                <input
+                  type="password"
+                  value=""
+                  epago-identifier="security-code-savedcard"
+                  placeholder="{{FORM.INPUTS.SECURITYCODE-PLACEHOLDER}}"
+                  maxlength="3"
+                />
+                <div epago-identifier="eye-button-savedcard">
+                  <div
+                    epago-identifier="eye-icon-savedcard"
+                    class="close"
+                  ></div>
+                </div>
+                <div epago-identifier="tooltip-securitycode">
+                  <div epago-identifier="tooltip-securitycode-text">
+                    Escribe tu codigo cvv
+                  </div>
+                  <div epago-identifier="tooltip-securitycode-img"></div>
+                </div>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div
+                  epago-identifier="error-displayer-field-securitycode-savedcard"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div epago-container="form-all-card">
+            <div epago-container="section-form-installment">
+              <div epago-container="label-card-installment">
+                {{FORM.INPUTS.INSTALLMENTS-LABEL}}
+              </div>
+              <div epago-container="logo-interbank-container">
+                <div epago-identifier="logo-interbank"></div>
+              </div>
+              <div epago-container="field-installment">
+                <select epago-identifier="installment">
+                  <option value="0">Sin cuotas</option>
+                </select>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div epago-identifier="error-displayer-field-installment"></div>
+              </div>
+            </div>
+            <div epago-container="section-form-deferredInstallment">
+              <div epago-container="label-card-deferredInstallment">&nbsp;</div>
+              <div epago-container="field-deferredInstallment">
+                <select epago-identifier="deferredInstallment">
+                  <option value="0">Normal</option>
+                </select>
+              </div>
+              <div epago-identifier="error-displayer-wrapper">
+                <div
+                  epago-identifier="error-displayer-field-deferredInstallment"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div epago-identifier="incomplete-data-banner" style="display:none; padding:10px 14px; border:1px solid #E24B4A; border-radius:4px; background-color:#fff5f5; color:#E24B4A; font-size:13px; font-weight:500; align-items:center; gap:8px; margin-top:8px;">
+            <span style="font-size:15px;">&#9432;</span>&nbsp;Datos incompletos
+          </div>
+          <div epago-container="clear-float"></div>
+        </form>
+      </div>
+      <div epago-container="section-card-button" class="not-printable">
+        <div epago-identifier="payment-button"></div>
+      </div>
+    </div>
+  </div>
+
+  <div epago-identifier="payment-response-container" class="printable">
+    <div epago-identifier="response-wrapper">
+      <div epago-container="response-icon">
+        <svg
+          epago-container="checkmark"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 52 52"
+        >
+          <circle
+            epago-container="checkmark__circle"
+            cx="26"
+            cy="26"
+            r="25"
+            fill="none"
+          ></circle>
+          <path
+            epago-identifier="checkmark__check"
+            fill="none"
+            d="M14.1 27.2l7.1 7.2 16.7-16.8"
+          ></path>
+        </svg>
+      </div>
+
+      <div epago-identifier="title-value"></div>
+      <div epago-container="fieldlist-response">
+        <div epago-container="fieldItem-response">
+          <div
+            epago-identifier="order-number-label"
+            epago-container="fieldLabel-response"
+          ></div>
+          <div
+            epago-identifier="order-number-value"
+            epago-container="fieldValue-response"
+          ></div>
+        </div>
+        <div epago-container="fieldItem-response">
+          <div
+            epago-identifier="payment-method-label"
+            epago-container="fieldLabel-response"
+          ></div>
+          <div
+            epago-identifier="payment-method-value"
+            epago-container="fieldValue-response"
+          ></div>
+        </div>
+        <div epago-container="fieldItem-response">
+          <div
+            epago-identifier="payment-date-label"
+            epago-container="fieldLabel-response"
+          ></div>
+          <div
+            epago-identifier="payment-date-value"
+            epago-container="fieldValue-response"
+          ></div>
+        </div>
+        <div epago-container="fieldItem-response">
+          <div
+            epago-identifier="payment-amount-label"
+            epago-container="fieldLabel-response"
+          ></div>
+          <div
+            epago-identifier="payment-amount-value"
+            epago-container="fieldValue-response"
+          ></div>
+        </div>
+        <div epago-container="fieldItem-response">
+          <div
+            epago-identifier="payment-result-label"
+            epago-container="fieldLabel-response"
+          ></div>
+          <div
+            epago-identifier="payment-result-value"
+            epago-container="fieldValue-response"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        epago-container="section-card-button"
+        class="not-printable"
+        style="display: none"
+      >
+        <div epago-identifier="action-button"></div>
+      </div>
+    </div>
+  </div>
+
+  <div epago-identifier="snackbar-displayer">
+    <!-- <div class="checkicon">
+            <i class="fas fa-check-square"></i>
+        </div> -->
+  </div>
+
+  <div epago-identifier="epago-footer" class="not-printable">
+    <div epago-identifier="footer-left">
+      <div epago-container="section-container">
+        <div epago-identifier="section-text">POWERED BY</div>
+        <div epago-container="logo-container">
+          <div epago-identifier="logo-epago"></div>
+          <div epago-identifier="logo-partner"></div>
+        </div>
+      </div>
+    </div>
+    <div epago-identifier="footer-right">
+      <div epago-container="section-container">
+        <div epago-identifier="section-text">&nbsp;</div>
+        <div epago-container="logo-container">
+          <div epago-identifier="logo-pci"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

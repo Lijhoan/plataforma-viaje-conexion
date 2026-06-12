@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Authentication</title>
+    <script src="@@BASE_PATH/web/latest/sdk.js"></script>
+</head>
+
+<body>
+    <div id="cart-container" class="epago-container"></div>
+</body>
+<script>
+
+    function getCurrentURLParams() {
+        return window.location.search;
+    }
+    const queryString = getCurrentURLParams()
+    const urlParams = new URLSearchParams(queryString);
+    const request = JSON.parse(urlParams.get('r'));
+    startAuthentication(request);
+    function startAuthentication(request) {
+        var form = new Epago.Form({
+            mode: 'ONLY_AUTH',
+            language: 'es_PE',
+            environment: '@@ENVIRONMENT',
+            listeners: {
+                afterPay: function (response) {
+                    console.info({ ecommerceCapureResponse: response });
+                }
+            }
+        });
+        form.renderAuthentication('#cart-container', request);
+    }
+
+</script>
+
+</html>

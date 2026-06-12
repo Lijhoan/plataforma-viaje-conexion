@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Carrito de Prueba</title>
+    <script src="/assets/form/PayDifferent.js"></script>
+    <script>
+        function startPayment(){
+            var generateNumberOrder = (new Date()).getTime()+"";
+            var orderMinimalData={
+                "order": {
+                    "number": generateNumberOrder,
+                    "amount": "99.50",
+                    "country": {
+                        "code": "PER"
+                    },
+                    "currency": {
+                        "code": "PEN"
+                    },
+                    "products": [
+                        {
+                            "name": "Frigobar"
+                        }
+                    ],
+                    "customer": {
+                        "name": "Juan",
+                        "lastName": "Pérez",
+                        "address": {
+                            "country": "PER",
+                            "levels": [
+                                "LIMA",
+                                "LIMA",
+                                "SAN ISIDRO"
+                            ],
+                            "line1": "Av Carlos Ferreyros 180",
+                            "zip": "051014"
+                        },
+                        "email": "juan.perez@correo.com",
+                        "phone": "999555666",
+                        "document": {
+                            "type": "DNI",
+                            "number": "44556677"
+                        }
+                    }
+                },
+                "settings": {
+                    "brands": ['VISA', 'MSCD', 'AMEX', 'DINC'],
+                    "language": "es_PE",
+                    "businessService": "WEB"
+                }
+            };
+
+            var autheticationData={
+                identifier : '10',
+                signature : 'ABCD'
+            }
+            
+            var form = new Epago.Form({
+                authentication:autheticationData,
+                transaction: orderMinimalData,
+                environment:'dev',
+                listeners:{
+                    afterPay:function(response){
+                        console.info({ecommerceCapureResponse:response});
+                    }
+                }
+            });
+            form.render('#cart-container');
+        }
+    </script>
+    <style>
+        .epago-container {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+        }
+        /*.background-circle {
+            /*position: fixed;
+            border-radius: 800px;
+            width: 800px;
+            height: 800px;
+            background: #ffbf87;
+            background: -moz-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: -webkit-linear-gradient(-90deg, #ffbf87 44%,#fa5e86 99%);
+            background: linear-gradient(180deg, #ffbf87 44%,#fa5e86 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffbf87', endColorstr='#fa5e86',GradientType=1 );
+            top: -446px;
+            left: -356px;
+            z-index: 0;
+        }*/
+    
+    </style>
+</head>
+<body onload="javascript: startPayment()">
+    <div class="background-circle"></div>
+    <div id="cart-container" class="epago-container">
+
+
+    </div>
+</body>
+</html>

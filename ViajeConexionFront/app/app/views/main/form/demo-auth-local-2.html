@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Carrito de Prueba - dev</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha512/0.8.0/sha512.min.js"></script>
+    <script src="/assets/button/2.0.0/sdk.js"></script>
+    <style>
+        .background-circle {
+            position: fixed;
+            border-radius: 800px;
+            width: 800px;
+            height: 800px;
+            background: #ffbf87;
+            background: -moz-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: -webkit-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: linear-gradient(180deg, #ffbf87 44%, #fa5e86 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffbf87', endColorstr='#fa5e86', GradientType=1);
+            top: -446px;
+            left: -356px;
+            z-index: -1;
+        }
+
+        .btn-pay {
+            display: inline-block;
+            margin-left: 22px;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 315px;
+            box-sizing: border-box;
+        }
+
+        .btn-edit {
+            display: inline-block;
+            margin-top: 5px;
+            margin-left: -3px;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 48px;
+            padding: 15px;
+            box-sizing: border-box;
+
+        }
+
+        .btn-edit img {
+            fill: rgba(10, 10, 10, 0.88);
+            max-width: 100%;
+
+        }
+
+        .btn-edit-option {
+            display: inline-block;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+            width: calc(50% - 3px);
+        }
+
+        .edit-form {
+            display: none;
+            box-shadow: 1px 1px 30px rgba(0, 0, 0, 0.2);
+            width: 361px;
+            background-color: #FFFFFF;
+            border: 1px solid #94BA32;
+            left: 31px;
+            position: absolute;
+            top: 67px;
+            box-sizing: border-box;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            z-index: 99;
+        }
+
+        .field {
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .field label {
+            width: 100%;
+            display: inline-block;
+            padding: 5px;
+            box-sizing: border-box;
+            font-size: 12px;
+        }
+
+        .field input {
+            width: 100%;
+            display: inline-block;
+            padding: 7px;
+            box-sizing: border-box;
+        }
+
+        .edit-form.active {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-circle"></div>
+    <p>http://localhost:9001/main/form/demo-auth-local-2.html?r={"url":"https://tls-acs-test.payzen.eu/acs/v2/3dsMethod","uniqueIdentifier":"3e7107e3-b1e2-4e18-ae6c-ce9cbb98556b","parameters":{"threeDSMethodData":"eyJ0aHJlZURTTWV0aG9kTm90aWZpY2F0aW9uVVJMIjoiaHR0cHM6Ly9iZHgtcGFzcy5wYXl6ZW4uZXUvcHVibGljL3YxLzNkc3YyL25vdGlmeS8zZNtZXRob2Q_and0PUg0c0lBQUFBQUFBQUFEVlMyNUtxTUJEOElyZTRpSzZQUUFBVHVVT0E4R0loRjAxQVJIWlZ3dGNmTFBjOGRFMU45MHpOOU5UVUhMRThRMEtSNWdPUlRDR1A0QVoybW9aRnQzR2l0ZURTOVpRSlE1Ym84QWYyb1ZMcWk5Ny01VmZ6Si1mdmVoUTdERXV3Rjc1cWpsNGtjLWRBbWk1RktsQ1BvbTJtb3pGYi1oYk1vZW53SmY0czNQem1xajBTODJncVlhLVZrQTBsYkJVX0U3VW94TG1KMjhRTGhLU0U5SzJISDUwbHpBVnc5cXlBMnpIaHp0ei11aGFpaEF0S2JvWE1UbzNKQldSTldOaDVxY0VkODBYdEJhZnVSYjBGU2R2RlFmTGhxal9PV1R6YVRQdk11ZjZmb3k1N29oMmtMMW9zZmlDN1VXeVlNZVp2MzhuNmZRY25KdEtDMldWbnhjMkVMenVOVlNNQ0s2X3hWLVBwU2RyZFhSczQyLW4tYWNQcXlFNEtKNkNjNzBXSmRLRjhJSk5WNHAzWmpMVmdBWTZqUFdUQk9XekNiM3dRYTlGbVRwLU8wR3dzNHlXaWNPTzNvUm1YcU9qV2huVkMyU01md0pGUF9RTzA5N0dXOVdheUx0cXhQWXV1TDg5cGVnRmVjenVSa1pwWDdjRkpmdDhDUnN6bnpmTHRYLVVGWElReGZaUjIyQUpyNXgxb0lsdVZGcF8xM1JVUDhGSGRKWXhJZEpPZm5QZUtwdlpEd2ZaamNJNGJnQ0tpeWdoVTIyTkhfQmUyN3NkdmY4NHFVQjZzU1Z6MW0wejBIRUs1UU5UVjRTSW9BNU05N1RDbmt5Y05GdFlxWUJEdG9pZnd1UVhIRzc5aFQ4NU1GaFJ5WDA3S0pzX0dqbXhxZFRoNmRXcEwtSHBmSGdHcV93QkxSZWNhb2dJQUFBIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiI1YzQyMzhkMi02MjM5LTRiYmMtOWRkYy1hMTQ2OGI0ZTlhMjAifQ","visibility.mode":"H"}}</p>
+    <div id="cart-container" class="epago-container"></div>
+</body>
+<script>
+
+    function getCurrentURLParams() {
+        return window.location.search;
+    }
+    const queryString = getCurrentURLParams()
+    const urlParams = new URLSearchParams(queryString);
+
+    const request = JSON.parse(urlParams.get('r'));
+    console.log(request);
+
+    startAuthentication(request);
+
+    function startAuthentication(request) {
+        var form = new Epago.Form({
+            mode: 'ONLY_AUTH',
+            language: 'es_PE',
+            environment: 'local',
+            listeners: {
+                afterPay: function (response) {
+                    console.info({ ecommerceCapureResponse: response });
+                }
+            }
+        });
+
+        // var authenticationRequest = {
+        //     url: 'https://tls-acs-test.payzen.eu/acs/v2/3dsMethod',
+        //     uniqueIdentifier: '3e7107e3-b1e2-4e18-ae6c-ce9cbb98556b',
+        //     parameters: {
+        //         "threeDSMethodData": "eyJ0aHJlZURTTWV0aG9kTm90aWZpY2F0aW9uVVJMIjoiaHR0cHM6Ly9iZHgtcGFzcy5wYXl6ZW4uZXUvcHVibGljL3YxLzNkc3YyL25vdGlmeS8zZHNtZXRob2Q_and0PUg0c0lBQUFBQUFBQUFEVlMyNUtxTUJEOElyZTRpSzZQUUFBVHVVT0E4R0loRjAxQVJIWlZ3dGNmTFBjOGRFMU45MHpOOU5UVUhMRThRMEtSNWdPUlRDR1A0QVoybW9aRnQzR2l0ZURTOVpRSlE1Ym84QWYyb1ZMcWk5Ny01VmZ6Si1mdmVoUTdERXV3Rjc1cWpsNGtjLWRBbWk1RktsQ1BvbTJtb3pGYi1oYk1vZW53SmY0czNQem1xajBTODJncVlhLVZrQTBsYkJVX0U3VW94TG1KMjhRTGhLU0U5SzJISDUwbHpBVnc5cXlBMnpIaHp0ei11aGFpaEF0S2JvWE1UbzNKQldSTldOaDVxY0VkODBYdEJhZnVSYjBGU2R2RlFmTGhxal9PV1R6YVRQdk11ZjZmb3k1N29oMmtMMW9zZmlDN1VXeVlNZVp2MzhuNmZRY25KdEtDMldWbnhjMkVMenVOVlNNQ0s2X3hWLVBwU2RyZFhSczQyLW4tYWNQcXlFNEtKNkNjNzBXSmRLRjhJSk5WNHAzWmpMVmdBWTZqUFdUQk9XekNiM3dRYTlGbVRwLU8wR3dzNHlXaWNPTzNvUm1YcU9qV2huVkMyU01md0pGUF9RTzA5N0dXOVdheUx0cXhQWXV1TDg5cGVnRmVjenVSa1pwWDdjRkpmdDhDUnN6bnpmTHRYLVVGWElReGZaUjIyQUpyNXgxb0lsdVZGcF8xM1JVUDhGSGRKWXhJZEpPZm5QZUtwdlpEd2ZaamNJNGJnQ0tpeWdoVTIyTkhfQmUyN3NkdmY4NHFVQjZzU1Z6MW0wejBIRUs1UU5UVjRTSW9BNU05N1RDbmt5Y05GdFlxWUJEdG9pZnd1UVhIRzc5aFQ4NU1GaFJ5WDA3S0pzX0dqbXhxZFRoNmRXcEwtSHBmSGdHcV93QkxSZWNhb2dJQUFBIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiI1YzQyMzhkMi02MjM5LTRiYmMtOWRkYy1hMTQ2OGI0ZTlhMjAifQ",
+        //         "visibility.mode": "H"
+        //     }
+        // };
+
+        form.renderAuthentication('#cart-container', request);
+        
+    }
+
+</script>
+
+</html>

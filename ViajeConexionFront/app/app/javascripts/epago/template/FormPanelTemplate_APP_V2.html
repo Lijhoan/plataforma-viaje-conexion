@@ -1,0 +1,151 @@
+<div epago-identifier="payment-wrapper">
+    <div epago-identifier="payment-app-container" class="not-printable">
+        <div epago-identifier="epago-body">
+
+            <div epago-container="form">
+                <form action="">
+                    <div epago-container="section-app-paymentmethod">
+                        <div epago-container="header-payment-method">
+                            <div epago-identifier="payment-method"></div>
+                            <div epago-identifier="image-payment-method"></div>
+                        </div>
+                    </div>
+                    <div epago-container="section-app-alert">
+                        <div epago-container="alert-info">
+                            <label epago-identifier="label-info">{{FORM.INFO.AGORAAPP}}</label>
+                        </div>
+                    </div>
+                    <div epago-container="section-app-documenttype">
+                        <div epago-container="select-document-type">
+                            <select epago-identifier="document-type" required>
+                                <option value="" hidden selected></option>
+                                <option value="DNI">DNI</option>
+                                <option value="CE">CE</option>
+                            </select>
+                            <label epago-identifier="label-document-type">{{FORM.INPUTS.DOCUMENTTYPE-LABEL}}</label>
+                        </div>
+                        <div epago-identifier="error-displayer-wrapper">
+                            <div epago-identifier="error-displayer-select-documenttype">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div epago-container="section-app-documentnumber">
+                        <div epago-container="field-document-number">
+                            <input type="tel" value="" epago-identifier="document-number" maxlength="8" required>
+                            <label epago-identifier="label-document-number">{{FORM.INPUTS.DOCUMENTNUMBER-LABEL}}</label>
+                        </div>
+                        <div epago-identifier="error-displayer-wrapper">
+                            <div epago-identifier="error-displayer-field-documentnumber">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div epago-container="section-app-cellphonenumber">
+                        <div epago-container="field-cellphone-number">
+                            <input type="tel" value="" epago-identifier="cellphone-number" maxlength="11" required>
+                            <label epago-identifier="label-cellphone-number">{{FORM.INPUTS.CELLPHONENUMBER-LABEL}}</label>
+                        </div>
+                        <div epago-identifier="error-displayer-wrapper">
+                            <div epago-identifier="error-displayer-field-cellphonenumber">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div epago-container="clear-float">
+                    </div>
+                </form>
+            </div>
+            <div epago-container="section-card-button" class="not-printable">
+                <div epago-identifier="payment-button">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div epago-identifier="payment-response-container" class="printable">
+        <div epago-identifier="response-wrapper">
+            <div epago-container="response-icon">
+                <!-- <svg epago-container="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle epago-container="checkmark__circle" cx="26" cy="26" r="25" fill="none"></circle>
+                    <path epago-identifier="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
+                </svg> -->
+                <!-- <svg epago-container="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
+                    <path epago-identifier="checkmark__check" fill="none" d="M9.33303 3.53914C12.7865 1.23163 16.8466 0 21 0C26.5696 0 31.911 2.21249 35.8493 6.15076C39.7875 10.089 42 15.4305 42 21C42 25.1534 40.7684 29.2135 38.4609 32.667C36.1534 36.1204 32.8736 38.812 29.0364 40.4015C25.1991 41.9909 20.9767 42.4068 16.9031 41.5965C12.8295 40.7862 9.08767 38.7861 6.15077 35.8492C3.21386 32.9123 1.21381 29.1705 0.403519 25.0969C-0.406771 21.0233 0.00909896 16.8009 1.59854 12.9636C3.18798 9.1264 5.8796 5.84665 9.33303 3.53914ZM10.9997 35.9665C13.9598 37.9443 17.4399 39 21 39C25.7739 39 30.3523 37.1036 33.7279 33.7279C37.1036 30.3523 39 25.7739 39 21C39 17.4399 37.9443 13.9598 35.9665 10.9997C33.9886 8.03965 31.1774 5.73255 27.8883 4.37017C24.5992 3.00779 20.98 2.65133 17.4884 3.34587C13.9967 4.0404 10.7894 5.75473 8.27209 8.27208C5.75474 10.7894 4.04041 13.9967 3.34587 17.4884C2.65134 20.98 3.0078 24.5992 4.37018 27.8883C5.73256 31.1774 8.03966 33.9886 10.9997 35.9665ZM10.5 21.6196L18 29.1211L31.5 15.6226L29.3775 13.5001L18 24.8791L12.6195 19.5001L10.5 21.6196Z"></path>
+                </svg> -->
+                <div epago-identifier="checkmark-icon"></div>
+            </div>
+
+            <div epago-identifier="title-value"></div>
+            <div epago-identifier="subtitle-value"></div>
+            <div epago-container="title-detail-operation">
+                <div epago-identifier="image-detail-operation"></div>
+                <div epago-identifier="detail-operation">Detalle de la operación</div>
+            </div>
+            <div epago-container="fieldlist-response">
+                <div epago-container="fieldItem-response">
+                    <div epago-identifier="order-number-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="order-number-value" epago-container="fieldValue-response"></div>
+                </div>
+                <div epago-container="fieldItem-response">
+                    <div epago-identifier="payment-store-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="payment-store-value" epago-container="fieldValue-response"></div>
+                </div>
+                <div epago-container="fieldItem-response">
+                    <div epago-identifier="payment-date-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="payment-date-value" epago-container="fieldValue-response"></div>
+                </div>
+                <div epago-container="fieldItem-response" class="hidden">
+                    <div epago-identifier="payment-method-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="payment-method-value" epago-container="fieldValue-response"></div>
+                </div>
+                <div epago-container="fieldItem-response">
+                    <div epago-identifier="payment-amount-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="payment-amount-value" epago-container="fieldValue-response"></div>
+                </div>
+                <div epago-container="fieldItem-response">
+                    <div epago-identifier="payment-result-label" epago-container="fieldLabel-response"></div>
+                    <div epago-identifier="payment-result-value" epago-container="fieldValue-response"></div>
+                </div>
+            </div>
+
+            <div epago-container="section-card-button" class="not-printable" style="display: none;">
+                <div epago-identifier="action-button">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div epago-identifier="epago-footer" class="not-printable">
+        <div epago-identifier="footer-left">
+            <div epago-container="section-container">
+                <div epago-identifier="section-text">
+                    POWERED BY
+                </div>
+                <div epago-container="logo-container">
+                    <div epago-identifier="logo-epago">
+
+                    </div>
+                    <div epago-identifier="logo-partner">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div epago-identifier="footer-right">
+            <div epago-container="section-container">
+                <div epago-identifier="section-text">
+                    &nbsp;
+                </div>
+                <div epago-container="logo-container">
+                    <div epago-identifier="logo-pci">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

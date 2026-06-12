@@ -1,0 +1,6 @@
+.git.backup/
+**/.git.backup/
+**/node_modules/
+**/dist/
+**/coverage/
+**/.env

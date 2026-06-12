@@ -1,0 +1,29 @@
+export default class PaymentCardType{
+
+    constructor(config){
+        this.initBasicFieldsValues(config);
+    }
+    initBasicFieldsValues(config){
+        if(config.number){
+            this.number=config.number;
+        }
+        if(config.security){
+            this.security=config.security;
+        }
+        if(config.expiryDate){
+            this.expiryDate=config.expiryDate;
+        }
+        if(config.bin){
+            this.bin=config.bin;
+        }
+        if(config.lastPan){
+            this.lastPan=config.lastPan;
+        }
+        if(config.encryptedNumber){
+            this.encryptedNumber=config.encryptedNumber;
+        }
+        if(config.encryptedSecurity){
+            this.encryptedSecurity=config.encryptedSecurity;
+        }
+    }
+}

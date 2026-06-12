@@ -1,0 +1,94 @@
+<div epago-identifier="payment-wrapper">
+    <div epago-identifier="payment-form-container">
+
+        <div epago-identifier="epago-header">
+
+        </div>
+        <div epago-identifier="epago-body">
+            <div epago-identifier="card-viewer">
+                <div epago-container="front">
+                    <div epago-identifier="card-brands">
+                        <div epago-container="brand-VISA" class="visible"></div>
+                        <div epago-container="brand-MSCD" class="visible"></div>
+                        <div epago-container="brand-AMEX" class="visible"></div>
+                        <div epago-container="brand-DINC" class="visible"></div>
+                        <div epago-container="clear-float">
+                        </div>
+                    </div>
+                    <div epago-identifier="securitycode-front-wrapper">
+                        <div epago-container="securityCode" epago-identifier="securitycode-front-value">****</div>
+                    </div>
+                    <div epago-container="clear-float">
+                    </div>
+                    <div epago-identifier="cardnumber-wrapper">
+                        <div epago-container="cardnumber" epago-identifier="cardnumber-value">**** **** **** ****</div>
+                    </div>
+                    <div epago-container="cardholder-name">
+                        <div epago-identifier="cardholder-name-wrapper">
+                            <div epago-identifier="cardholder-name-label">{{CARDVIEWER.LABEL.CARDHOLDERNAME}}</div>
+                            <div epago-identifier="cardholdername-value">{{CARDVIEWER.INITIAL.CARDHOLDERNAME}}</div>
+                        </div>
+                    </div>
+
+                    <div epago-container="expiration-date">
+                        <div epago-identifier="expiration-date-wrapper">
+                            <div epago-identifier="monthyear-label">{{CARDVIEWER.LABEL.EXPIRATIONDATE}}</div>
+                            <div epago-identifier="expirationdate-value">**/**</div>
+                            <div epago-container="clear-float">
+                            </div>
+                        </div>
+                    </div>
+                    <div epago-container="clear-float">
+                    </div>
+                </div>
+                <div epago-container="back">
+                    <div epago-container="stripe"></div>
+                    <div epago-container="signature"></div>
+                    <div epago-container="securityCode" epago-identifier="securitycode-value">***</div>
+                    <div epago-container="clear-float">
+                    </div>
+                    <div epago-container="chip"></div>
+                    <div epago-container="epago">{{CARDVIEWER.LABEL.REVERSETEXT}}</div>
+                </div>
+            </div>
+            <div epago-identifier="error-displayer-wrapper">
+                <div epago-identifier="error-displayer">
+
+                </div>
+            </div>
+            <div epago-container="form">
+                <form action="">
+                    <div epago-container="field-card-number">
+                        <input type="tel" value="" epago-identifier="card-number" placeholder="{{FORM.INPUTS.CARDNUMBER-LABEL}}"
+                            maxlength="19">
+                    </div>
+                    <div epago-container="field-expiration-date">
+                        <input type="tel" value="" epago-identifier="expiration-date" placeholder="{{FORM.INPUTS.EXPIRATIONDATE-LABEL}}"
+                            maxlength="5">
+                    </div>
+                    <div epago-container="field-security-code">
+                        <input type="tel" value="" epago-identifier="security-code" placeholder="{{FORM.INPUTS.SECURITYCODE-LABEL}}"
+                            maxlength="3">
+                    </div>
+                    <div epago-container="field-cardholder-name">
+                        <input type="text" value="" epago-identifier="cardholder-name" placeholder="{{FORM.INPUTS.CARDHOLDERNAME-LABEL}}"
+                            maxlength="100">
+                    </div>
+                    <div epago-container="clear-float">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div epago-identifier="epago-footer">
+            <div epago-identifier="payment-button">
+                {{FORM.INPUTS.PAYBUTTON-LABEL}}
+            </div>
+        </div>
+    </div>
+    <div epago-identifier="payment-response-container">
+        <div epago-identifier="response-wrapper">
+            <div epago-identifier="icon"></div>
+            <div epago-identifier="title-value"></div>
+        </div>        
+    </div>
+</div>

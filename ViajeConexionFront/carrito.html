@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Viaje Conexión | Carrito</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Viaje Conexión - Agencia de viajes con experiencias, reservas, carrito y panel administrativo.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+  /* Efecto fade al agregar productos al carrito */
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Efecto resaltar temporal */
+  .highlight {
+    animation: highlightAnim 1s ease-in-out;
+  }
+  @keyframes highlightAnim {
+    0% { background-color: #198754; color: #fff; }
+    50% { background-color: #ffc107; color: #000; }
+    100% { background-color: transparent; color: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR ============================================================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+<div class="container">
+  <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+    <span class="logo-circle me-2 d-inline-flex align-items-center justify-content-center">
+      <i class="bi bi-airplane-fill"></i>
+    </span>
+    Viaje<span class="text-brand">Conexión</span>
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav ms-auto align-items-lg-center">
+      <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+      <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+      <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+      <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      <li class="nav-item"><a class="nav-link carrito-link" href="carrito.html">
+        <i class="bi bi-cart3 me-1"></i>Carrito
+      </a></li>
+      <li class="nav-item d-none" id="adminNavItem">
+        <a class="nav-link" href="admin.html">Administración</a>
+      </li>
+      <li class="nav-item ms-lg-3 d-flex align-items-center">
+        <button class="btn btn-outline-light btn-sm rounded-pill" id="btnLogin" data-bs-toggle="modal" data-bs-target="#loginModal">
+          <i class="bi bi-person-circle me-1"></i> Iniciar sesión
+        </button>
+        <span class="text-white small ms-2 d-none" id="welcomeUserText"></span>
+        <button class="btn btn-danger btn-sm rounded-pill d-none ms-2" id="btnLogout">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>
+</nav>
+
+<!-- CONTENIDO =========================================================== -->
+<main class="pt-5">
+<section class="py-5 bg-soft">
+<div class="container">
+  <p class="section-subtitle mb-1">Carrito</p>
+  <h2 class="section-title mb-3">Resumen de tu compra</h2>
+
+  <table class="table table-dark table-striped text-center align-middle">
+    <thead>
+      <tr>
+        <th>Paquete</th>
+        <th>Cantidad</th>
+        <th>Precio (S/)</th>
+        <th>Subtotal</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="carritoBody"></tbody>
+  </table>
+
+  <h4 class="mt-3 text-white">
+    Total: <span id="carritoTotal">S/ 0.00</span>
+  </h4>
+
+  <div class="mt-4 d-flex gap-3">
+    <button id="btnVaciarCarrito" class="btn btn-outline-light rounded-pill">Vaciar carrito</button>
+    <button id="btnConfirmarCompra" class="btn btn-success rounded-pill">Confirmar compra</button>
+    <button id="btnVerCompras" class="btn btn-info rounded-pill">Ver mis compras</button>
+  </div>
+</div>
+</section>
+</main>
+
+<!-- MODAL LOGIN ========================================================= -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content rounded-4 shadow-lg">
+    <div class="modal-header border-0">
+      <h5 class="modal-title fw-bold">Iniciar Sesión</h5>
+      <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label">Nombre de usuario</label>
+          <input type="text" id="loginUsername" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" id="loginEmail" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" id="loginPassword" class="form-control" required>
+        </div>
+        <div id="loginErrorMsg" class="text-danger small d-none">* Completa todos los campos</div>
+        <div class="d-grid mt-3">
+          <button class="btn btn-brand rounded-pill" type="submit">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer border-0">
+      <small class="text-muted">¿No tienes cuenta? Registro próximamente.</small>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL COMPRAS ========================================================= -->
+<div class="modal fade" id="comprasModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered">
+  <div class="modal-content rounded-4 shadow-lg">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Mis Compras</h5>
+      <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <table id="tablaCompras" class="display" style="width:100%">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Paquetes</th>
+            <th>Total (S/)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL CONFIRMAR CANCELACIÓN ========================================== -->
+<div class="modal fade" id="confirmCancelModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content rounded-4 shadow-lg">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold text-danger">Cancelar Compra</h5>
+      <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <p>¿Seguro que deseas cancelar tu compra? Los productos volverán al carrito.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+      <button type="button" class="btn btn-danger" id="confirmCancelBtn">Sí, cancelar</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER ============================================================== -->
+<footer class="py-4 text-white">
+<div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+  <p class="mb-0 small">© 2025 Viaje Conexión. Agencia de viajes - Proyecto académico.</p>
+</div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+/* ===========================================================
+   LOGIN
+=========================================================== */
+function getUser(){ return JSON.parse(localStorage.getItem("usuario")) || null; }
+function saveUser(u){ localStorage.setItem("usuario", JSON.stringify(u)); }
+function logout(){ localStorage.removeItem("usuario"); location.reload(); }
+
+document.getElementById("loginForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const nombre = loginUsername.value.trim();
+  const email = loginEmail.value.trim();
+  const pass = loginPassword.value.trim();
+  if(!nombre || !email || !pass){ loginErrorMsg.classList.remove("d-none"); return; }
+  const usuario = { nombre, email, rol: email==="admin@admin.com"?"admin":"usuario" };
+  saveUser(usuario);
+  bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+  
+  if(sessionStorage.getItem("comprarDespues") === "true"){
+    sessionStorage.removeItem("comprarDespues");
+    confirmarCompra();
+  } else {
+    setTimeout(()=> location.reload(), 300);
+  }
+});
+
+/* ===========================================================
+   NAVBAR
+=========================================================== */
+function actualizarNavbar(){
+  const user = getUser();
+  const btnLogin = document.getElementById("btnLogin");
+  const btnLogout = document.getElementById("btnLogout");
+  const welcome = document.getElementById("welcomeUserText");
+  const adminNav = document.getElementById("adminNavItem");
+  if(user){
+    btnLogin.classList.add("d-none");
+    btnLogout.classList.remove("d-none");
+    welcome.classList.remove("d-none");
+    welcome.innerText = "Bienvenido, "+user.nombre;
+    if(user.rol==="admin") adminNav.classList.remove("d-none");
+    btnLogout.onclick = logout;
+  } else {
+    btnLogin.classList.remove("d-none");
+    btnLogout.classList.add("d-none");
+    welcome.classList.add("d-none");
+    adminNav.classList.add("d-none");
+  }
+}
+actualizarNavbar();
+
+/* ===========================================================
+   CARRITO
+=========================================================== */
+function getCarrito(){ return JSON.parse(localStorage.getItem("carrito")) || []; }
+function saveCarrito(c){ localStorage.setItem("carrito", JSON.stringify(c)); }
+
+function renderCarrito(highlightItems = []) {
+  const body = document.getElementById("carritoBody");
+  let carrito = getCarrito();
+  body.innerHTML = "";
+  if(carrito.length===0){
+    body.innerHTML = `<tr><td colspan="5">Tu carrito está vacío.</td></tr>`;
+    document.getElementById("carritoTotal").innerText="S/ 0.00"; return;
+  }
+  let total=0;
+  carrito.forEach((item,i)=>{
+    const subtotal=item.precio*item.cantidad; total+=subtotal;
+    const highlightClass = highlightItems.includes(item.nombre) ? 'highlight' : '';
+    body.innerHTML += `<tr class="fade-in ${highlightClass}">
+      <td>${item.nombre}</td>
+      <td>${item.cantidad}</td>
+      <td>S/ ${item.precio}</td>
+      <td>S/ ${subtotal}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="eliminarItem(${i})">
+        <i class="bi bi-trash"></i></button></td></tr>`;
+  });
+  document.getElementById("carritoTotal").innerText="S/ "+total.toFixed(2);
+}
+
+function eliminarItem(i){
+  let carrito = getCarrito();
+  carrito.splice(i,1);
+  saveCarrito(carrito);
+  renderCarrito();
+}
+
+document.getElementById("btnVaciarCarrito").addEventListener("click", ()=>{
+  localStorage.removeItem("carrito");
+  renderCarrito();
+});
+
+/* ===========================================================
+   CONFIRMAR COMPRA
+=========================================================== */
+function confirmarCompra(){
+  const carrito = getCarrito();
+  if(carrito.length===0){ alert("Tu carrito está vacío."); return; }
+  const user = getUser();
+  let compras = JSON.parse(localStorage.getItem("compras")) || [];
+  compras.push({
+    usuario: user.email,
+    fecha: new Date().toLocaleString(),
+    items: carrito,
+    total: carrito.reduce((s,item)=>s+item.precio*item.cantidad,0)
+  });
+  localStorage.setItem("compras", JSON.stringify(compras));
+  localStorage.removeItem("carrito");
+  renderCarrito();
+  alert("Compra realizada con éxito");
+}
+
+document.getElementById("btnConfirmarCompra").addEventListener("click", ()=>{
+  const user = getUser();
+  if(!user){
+    sessionStorage.setItem("comprarDespues","true");
+    const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
+    loginModal.show();
+    return;
+  }
+  confirmarCompra();
+});
+
+/* ===========================================================
+   VER COMPRAS (DataTable + Cancelar con modal + volver al carrito)
+=========================================================== */
+let compraIndexAEliminar = null;
+
+function renderComprasModal(){
+  const user = getUser();
+  if(!user) return;
+  let compras = JSON.parse(localStorage.getItem("compras")) || [];
+  const misCompras = compras.filter(c=>c.usuario===user.email);
+
+  const tbody = $('#tablaCompras tbody');
+  tbody.empty();
+
+  misCompras.forEach((c,index)=>{
+    const itemsText = c.items.map(i=>`${i.nombre} (x${i.cantidad})`).join(', ');
+    tbody.append(`<tr>
+      <td>${c.fecha}</td>
+      <td>${itemsText}</td>
+      <td>S/ ${c.total.toFixed(2)}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" onclick="abrirConfirmModal(${index})">
+          Cancelar
+        </button>
+      </td>
+    </tr>`);
+  });
+
+  $('#tablaCompras').DataTable().destroy();
+  $('#tablaCompras').DataTable({
+    "ordering": true,
+    "searching": true,
+    "pageLength": 5
+  });
+}
+
+function abrirConfirmModal(index){
+  compraIndexAEliminar = index;
+  const confirmModal = new bootstrap.Modal(document.getElementById("confirmCancelModal"));
+  confirmModal.show();
+}
+
+document.getElementById("confirmCancelBtn").addEventListener("click", ()=>{
+  const user = getUser();
+  if(!user || compraIndexAEliminar===null) return;
+
+  let compras = JSON.parse(localStorage.getItem("compras")) || [];
+  const misCompras = compras.filter(c=>c.usuario===user.email);
+  const compraAEliminar = misCompras[compraIndexAEliminar];
+
+  // Volver productos al carrito con efecto highlight
+  let carrito = getCarrito();
+  const highlightNames = [];
+  compraAEliminar.items.forEach(item=>{
+    highlightNames.push(item.nombre);
+    const indexExistente = carrito.findIndex(p=>p.nombre===item.nombre);
+    if(indexExistente>=0){
+      carrito[indexExistente].cantidad += item.cantidad;
+    } else {
+      carrito.push(item);
+    }
+  });
+  saveCarrito(carrito);
+  renderCarrito(highlightNames);
+
+  // Eliminar la compra
+  compras = compras.filter(c=>c!==compraAEliminar);
+  localStorage.setItem("compras", JSON.stringify(compras));
+  compraIndexAEliminar = null;
+  renderComprasModal();
+  const confirmModalEl = document.getElementById("confirmCancelModal");
+  bootstrap.Modal.getInstance(confirmModalEl).hide();
+});
+
+document.getElementById("btnVerCompras").addEventListener("click", ()=>{
+  const user = getUser();
+  if(!user){
+    const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
+    loginModal.show();
+    return;
+  }
+  renderComprasModal();
+  const comprasModal = new bootstrap.Modal(document.getElementById("comprasModal"));
+  comprasModal.show();
+});
+
+renderCarrito();
+</script>
+</body>
+</html>

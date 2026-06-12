@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ica, Paracas & Huacachina | Viaje Conexión</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ballestas, desierto dorado y oasis mágico en un solo viaje.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR ============================================================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <span class="logo-circle me-2 d-inline-flex align-items-center justify-content-center">
+        <i class="bi bi-airplane-fill"></i>
+      </span>
+      Viaje<span class="text-brand">Conexión</span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        <li class="nav-item">
+          <a class="nav-link carrito-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-cart3 me-1"></i>Carrito
+          </a>
+        </li>
+        <li class="nav-item d-none" id="adminNavItem">
+          <a class="nav-link" href="admin.html">Administración</a>
+        </li>
+        <li class="nav-item ms-lg-3 d-flex align-items-center">
+          <button class="btn btn-outline-light btn-sm rounded-pill" id="btnLogin" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-person-circle me-1"></i> Iniciar sesión
+          </button>
+          <span class="text-white small ms-2 d-none" id="welcomeUserText"></span>
+          <button class="btn btn-danger btn-sm rounded-pill ms-2 d-none" id="btnLogout">
+            <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="mt-5 pt-4">
+  <section class="py-5">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="destinos.html">Destinos</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Ica, Paracas & Huacachina</li>
+        </ol>
+      </nav>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg mb-3">
+            <img src="assets/img/ica-huacachina.jpg" alt="Ica, Paracas & Huacachina" class="w-100 h-100 object-fit-cover">
+          </div>
+          <span class="badge bg-soft-brand text-brand mb-2">Costa peruana</span>
+          <h1 class="h3 fw-bold mb-2">Ica, Paracas & Huacachina</h1>
+          <p class="text-muted">Ballestas, desierto dorado y oasis mágico en un solo viaje.</p>
+          <h6 class="text-uppercase text-brand mt-4 mb-2 small">Itinerario sugerido</h6>
+          <ul class="small text-muted ps-3">
+            <li>Día 1: Llegada, city tour y primera experiencia local.</li>
+            <li>Día 2: Actividad principal del destino (full day guiado).</li>
+            <li>Día 3: Tiempo libre para fotos, compras y regreso.</li>
+          </ul>
+          <p class="small text-muted mb-0">Los horarios pueden variar según la temporada y la disponibilidad.</p>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-lg rounded-4 sticky-top" style="top: 100px;">
+            <div class="card-body">
+              <h5 class="card-title mb-2">Detalles del paquete</h5>
+              <p class="small text-muted mb-3">Reserva este viaje con Viaje Conexión y vive una experiencia inolvidable.</p>
+              <p class="mb-1 small text-muted">Duración:</p>
+              <p class="fw-semibold mb-2"><i class="bi bi-clock-history me-1"></i>2 días / 1 noche</p>
+              <p class="mb-1 small text-muted">Precio por persona desde:</p>
+              <p class="h4 fw-bold text-brand mb-3">S/ 420</p>
+              <ul class="small text-muted mb-3">
+                <li>Asesoría personalizada antes y durante el viaje.</li>
+                <li>Operadores locales confiables y verificados.</li>
+                <li>Posibilidad de pagar en cuotas y separar con adelanto.</li>
+              </ul>
+              <div class="d-grid gap-2">
+                <button class="btn btn-brand btn-lg rounded-pill btn-add-cart"
+                        data-id="ica-paracas-huacachina"
+                        data-nombre="Ica, Paracas & Huacachina"
+                        data-precio="420">
+                  <i class="bi bi-cart-plus me-1"></i> Añadir al carrito y continuar
+                </button>
+                <button class="btn btn-outline-light rounded-pill" data-bs-toggle="modal" data-bs-target="#cartModal">
+                  <i class="bi bi-bag-check me-1"></i> Ver carrito
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 small text-muted">
+            <p class="mb-1"><i class="bi bi-info-circle me-1"></i>Los vuelos no están incluidos, salvo que se indique lo contrario.</p>
+            <p class="mb-0"><i class="bi bi-shield-check me-1"></i>Trabajamos con políticas flexibles de cambio de fecha.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL LOGIN ===================================================== -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Iniciar Sesión</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label">Nombre de usuario</label>
+            <input type="text" id="loginUsername" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" id="loginEmail" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" id="loginPassword" class="form-control" required>
+          </div>
+          <div id="loginErrorMsg" class="text-danger small d-none">* Completa todos los campos</div>
+          <div class="d-grid mt-3">
+            <button class="btn btn-brand rounded-pill" type="submit">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-0">
+        <small class="text-muted">¿No tienes cuenta? Registro próximamente.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CARRITO ===================================================== -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Resumen de compras</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-striped" id="cartTable">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Total</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="text-end fw-bold" id="cartTotal">Total: S/ 0</div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast para notificaciones -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+  <div id="toastAlert" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMessage"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ------------------- Sistema completo con localStorage ------------------- //
+document.addEventListener("DOMContentLoaded", () => {
+
+  const btnLoginNavbar = document.getElementById("btnLogin");
+  const welcomeUserText = document.getElementById("welcomeUserText");
+  const adminNavItem = document.getElementById("adminNavItem");
+  const btnLogout = document.getElementById("btnLogout");
+
+  // Actualizar navbar según sesión
+  function actualizarNavbar() {
+    const u = JSON.parse(localStorage.getItem("usuario"));
+    const logged = !!u;
+
+    btnLoginNavbar.classList.toggle("d-none", logged);
+    welcomeUserText.classList.toggle("d-none", !logged);
+    btnLogout.classList.toggle("d-none", !logged);
+
+    if(logged){
+      welcomeUserText.textContent = "Bienvenido, " + u.nombre;
+      adminNavItem.classList.toggle("d-none", u.rol !== "admin");
+    } else {
+      adminNavItem.classList.add("d-none");
+    }
+  }
+
+  actualizarNavbar();
+
+  // Toast
+  function mostrarToast(msg){
+    const toastEl = document.getElementById("toastAlert");
+    const toastMsg = document.getElementById("toastMessage");
+    toastMsg.textContent = msg;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+  }
+
+  // Logout
+  btnLogout.addEventListener("click", ()=>{
+    localStorage.removeItem("usuario");
+    location.reload();
+  });
+
+  // Login
+  document.getElementById("loginForm").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const nombreUsuario = document.getElementById("loginUsername").value.trim();
+    const correo = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPassword").value.trim();
+
+    if(!nombreUsuario || !correo || !pass){
+      document.getElementById("loginErrorMsg").classList.remove("d-none");
+      return;
+    }
+
+    let usuario = {
+      nombre: nombreUsuario,
+      correo: correo,
+      rol: correo === "admin@admin.com" ? "admin" : "user"
+    };
+
+    localStorage.setItem("usuario", JSON.stringify(usuario));
+    mostrarToast("Sesión iniciada correctamente");
+    bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+    setTimeout(()=> location.reload(), 900);
+  });
+
+  // Carrito
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function renderCart() {
+    const tbody = document.querySelector("#cartTable tbody");
+    tbody.innerHTML = "";
+    let total = 0;
+    cart.forEach((item,index)=>{
+      let itemTotal = item.precio * item.cantidad;
+      total += itemTotal;
+      let tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${item.nombre}</td>
+        <td>S/ ${item.precio}</td>
+        <td>${item.cantidad}</td>
+        <td>S/ ${itemTotal}</td>
+        <td>
+          <button class="btn btn-sm btn-danger btn-cancel" data-index="${index}">Cancelar</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+    document.getElementById("cartTotal").innerText = `Total: S/ ${total}`;
+  }
+
+  document.querySelectorAll(".btn-add-cart").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.id;
+      const nombre = btn.dataset.nombre;
+      const precio = Number(btn.dataset.precio);
+
+      const index = cart.findIndex(item=>item.id===id);
+      if(index>=0){
+        cart[index].cantidad +=1;
+      }else{
+        cart.push({id,nombre,precio,cantidad:1});
+      }
+      saveCart();
+      mostrarToast(nombre + " agregado al carrito");
+    });
+  });
+
+  document.querySelector("#cartTable tbody").addEventListener("click", e=>{
+    if(e.target.classList.contains("btn-cancel")){
+      const index = e.target.dataset.index;
+      if(confirm("¿Seguro que deseas cancelar esta compra?")){
+        cart.splice(index,1);
+        saveCart();
+      }
+    }
+  });
+
+  renderCart();
+
+});
+</script>
+
+</body>
+</html>

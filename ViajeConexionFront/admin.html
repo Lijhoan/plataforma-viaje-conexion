@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Panel Admin | Viaje Conexión</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="assets/css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR UNIVERSAL -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+<div class="container">
+<a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+<span class="logo-circle me-2 d-inline-flex align-items-center justify-content-center">
+<i class="bi bi-airplane-fill"></i>
+</span>
+Viaje<span class="text-brand">Conexión</span>
+</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+<li class="nav-item"><a class="nav-link" href="carrito.html"><i class="bi bi-cart3 me-1"></i>Carrito</a></li>
+<li class="nav-item d-none" id="adminNavItem">
+<a class="nav-link active" href="admin.html">Administración</a>
+</li>
+<li class="nav-item ms-lg-3 d-flex align-items-center">
+<button class="btn btn-outline-light btn-sm rounded-pill" id="btnLoginNavbar" data-bs-toggle="modal" data-bs-target="#loginModal">
+<i class="bi bi-person-circle me-1"></i> Iniciar sesión
+</button>
+<span class="text-white small ms-2 d-none" id="welcomeUserText"></span>
+<button class="btn btn-outline-light btn-sm d-none ms-2" id="btnLogoutNavbar">
+<i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<main class="container py-5" style="margin-top:80px;">
+<h1 class="mb-4">Panel Administrativo</h1>
+
+<!-- TABLA DE COMPRAS -->
+<section class="mb-5">
+<h3>Registro de compras</h3>
+<div class="table-responsive">
+<table class="table table-striped" id="tablaCompras">
+<thead>
+<tr>
+<th>#</th>
+<th>Usuario</th>
+<th>Fecha</th>
+<th>Items</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<!-- GRÁFICO DE VENTAS -->
+<section>
+<h3>Reporte de ventas</h3>
+<canvas id="chartVentas" height="100"></canvas>
+</section>
+
+</main>
+
+<!-- MODAL LOGIN UNIVERSAL -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title fw-bold">Iniciar sesión</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<form id="loginForm" novalidate>
+<div class="mb-3">
+<label class="form-label small">Correo electrónico</label>
+<input class="form-control" id="loginEmail" required type="email"/>
+</div>
+<div class="mb-3">
+<label class="form-label small">Contraseña</label>
+<input class="form-control" id="loginPassword" required type="password"/>
+</div>
+<div id="loginError" class="alert alert-danger small d-none">Credenciales inválidas</div>
+</form>
+</div>
+<div class="modal-footer border-0">
+<button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+<button class="btn btn-brand btn-sm" id="btnLogin">Ingresar</button>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* -----------------------
+   LOGIN Y ROLES
+------------------------*/
+function getUser() { return JSON.parse(localStorage.getItem("usuarioActivo")) || null; }
+function saveUser(user) { localStorage.setItem("usuarioActivo", JSON.stringify(user)); }
+function logout() { localStorage.removeItem("usuarioActivo"); location.reload(); }
+
+document.getElementById("btnLogin").addEventListener("click", function () {
+  const email = loginEmail.value.trim();
+  const pass = loginPassword.value.trim();
+  if(!email || !pass){ loginError.classList.remove("d-none"); loginError.innerText="Completa todos los campos"; return; }
+  const user = { email, rol: email.includes("admin")?"admin":"usuario" };
+  saveUser(user);
+  bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+  actualizarNavbar();
+  initAdminPanel();
+});
+
+function actualizarNavbar(){
+  const user = getUser();
+  const btnLogin = document.getElementById("btnLoginNavbar");
+  const btnLogout = document.getElementById("btnLogoutNavbar");
+  const welcomeText = document.getElementById("welcomeUserText");
+  const adminNav = document.getElementById("adminNavItem");
+
+  if(user){
+    btnLogin.classList.add("d-none");
+    btnLogout.classList.remove("d-none");
+    welcomeText.classList.remove("d-none");
+    welcomeText.innerText="Hola, "+user.email.split("@")[0];
+    if(user.rol==="admin") adminNav.classList.remove("d-none");
+    btnLogout.onclick=logout;
+  }
+}
+actualizarNavbar();
+
+/* -----------------------
+   PANEL ADMIN
+------------------------*/
+function initAdminPanel(){
+  const user = getUser();
+  if(!user || user.rol!=="admin"){ 
+    alert("Acceso denegado. Solo administradores."); 
+    window.location.href="index.html"; 
+    return; 
+  }
+
+  const compras = JSON.parse(localStorage.getItem("compras"))||[];
+  const tbody = document.querySelector("#tablaCompras tbody");
+  tbody.innerHTML="";
+  compras.forEach((c,index)=>{
+    const items = c.items.map(i=>i.nombre+" x"+i.cantidad).join(", ");
+    tbody.innerHTML += `<tr>
+      <td>${index+1}</td>
+      <td>${c.user}</td>
+      <td>${c.fecha}</td>
+      <td>${items}</td>
+      <td>S/ ${c.total}</td>
+    </tr>`;
+  });
+
+  // GRÁFICO DE VENTAS POR USUARIO
+  const users = {};
+  compras.forEach(c=>{ users[c.user] = (users[c.user]||0) + c.total; });
+  const ctx = document.getElementById('chartVentas').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: Object.keys(users),
+      datasets: [{
+        label: 'Total ventas (S/)',
+        data: Object.values(users),
+        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+      }]
+    },
+    options: { responsive:true, plugins:{legend:{display:false}} }
+  });
+}
+
+// Si el usuario ya está logueado como admin, inicializar panel
+if(getUser() && getUser().rol==="admin") initAdminPanel();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Carrito de Prueba - dev</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha512/0.8.0/sha512.min.js"></script>
+    <script src="/assets/button/1.0.0/epago-sdk.js"></script>
+    <style>
+        .background-circle {
+            position: fixed;
+            border-radius: 800px;
+            width: 800px;
+            height: 800px;
+            background: #ffbf87;
+            background: -moz-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: -webkit-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: linear-gradient(180deg, #ffbf87 44%, #fa5e86 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffbf87', endColorstr='#fa5e86', GradientType=1);
+            top: -446px;
+            left: -356px;
+            z-index: -1;
+        }
+
+        .btn-pay {
+            display: inline-block;
+            margin-left: 22px;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 315px;
+            box-sizing: border-box;
+        }
+
+        .btn-edit {
+            display: inline-block;
+            margin-top: 5px;
+            margin-left: -3px;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 48px;
+            padding: 15px;
+            box-sizing: border-box;
+
+        }
+
+        .btn-edit img {
+            fill: rgba(10, 10, 10, 0.88);
+            max-width: 100%;
+
+        }
+
+        .btn-edit-option {
+            display: inline-block;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+            width: calc(50% - 3px);
+        }
+
+        .edit-form {
+            display: none;
+            box-shadow: 1px 1px 30px rgba(0, 0, 0, 0.2);
+            width: 361px;
+            background-color: #FFFFFF;
+            border: 1px solid #94BA32;
+            left: 31px;
+            position: absolute;
+            top: 67px;
+            box-sizing: border-box;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            z-index: 99;
+        }
+
+        .field {
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .field label {
+            width: 100%;
+            display: inline-block;
+            padding: 5px;
+            box-sizing: border-box;
+            font-size: 12px;
+        }
+
+        .field input {
+            width: 100%;
+            display: inline-block;
+            padding: 7px;
+            box-sizing: border-box;
+        }
+
+        .edit-form.active {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-circle"></div>
+
+    <div onclick="javascript: startAuthentication();" class="btn-pay">Lanzar autenticacion</div>
+
+    <form action="https://webhook.site/b9df8740-f8a9-4531-b44a-24d865a8b8fb" method="post">
+        <div id="cart-container" class="epago-container"></div>
+        
+        <input type="submit" class="btn-pay" value="Colocar pedido">
+    </form>
+
+
+    <script>
+        var form = new Epago.Form({
+            mode: 'CAPTURE',
+            language: 'es_PE',
+            brands: 'VISA, MSCD, AMEX, DINC',
+            environment: 'local',
+            listeners: {
+                afterPay: function (response) {
+                    console.info({ ecommerceCapureResponse: response });
+                }
+            }
+        });
+
+        form.render('#cart-container');
+
+        function startAuthentication() {
+
+            var authenticationRequest = {
+                url: 'https://tls-acs-test.payzen.eu/acs/v2/3dsMethod',
+                uniqueIdentifier: 'fca48cc9-af88-4001-84f9-fbac7b8c35cd',
+                parameters: {
+                    "threeDSMethodData": "eyJ0aHJlZURTTWV0aG9kTm90aWZpY2F0aW9uVVJMIjoiaHR0cHM6Ly90bHMtcGFzcy5wYXl6ZW4uZXUvcHVibGljL3YxLzNkc3YyL25vdGlmeS8zZHNtZXRob2Q_and0PUg0c0lBQUFBQUFBQUFDMVF5WktxUUJEOG9ublJJSnRIVm0yZ3dZV2x1eThFSU1nT0lncjQ5UTlqNXBCUlVabFZrWldWcldaRnNRbmlrQTZFTlFDOVFnRTJpdUl6VG82dUhIQldic1pnd0lFS243Qzc4S202NmZWZjN4cFB1bjduVFE5VlBnczc4QzlielpsZzUzTm1seUlPUWVtV3BvaFZjOFRiM29iUHhVRHJWcDhiOV9seXQ2UEowT3VTd2s1SllUV2tzT1pQbUZHdUY1OGFmaDI0WnhDa3NQenFsMS05SmJPanBUdDA4QmZia3hkWE8wOWJQenRYd05QS2JPM1FhSnhLWm1sSVctZGdOdFNZUzN0RDBzeWx1eUdvRy04Y19ISzNQdzZWM0dKWHlxOVAtLWRUeWR1ZDVoNldjeGx2ZVdEVmw3NXVlUDc2elIxdzN6OGdqN0NvMGpuWFF5dzZnbi1hWEZmcDRPNU1hYUgxSGdnck9XV0xOT25jS1NfWGtyQlNGdzVGaEMzWTAtWTZIVi1DOS1oZnJJMFRaSVZ1SWNVODBvWTBrdlZPc0YtdFhGUkdCOEpkUzVsQWY5N0xVOHEwM1ZrVWM4LTItdnZuRUtHcGlHMVJKSmR4WFg1NG1IRWt3bm5pRlFaUThveEw1bU5OZVJLYnZhRFdzV0pranZZbWo0Szc5Nnc1UjlSNzNXMXhuRzg4WkVqa2ZWakJWZVhNVTdPaDBZVzR5WHl4MW5vQUViNUo3OXkzVlBCNDVZT0N1ZWNsS2xKdHQ3NzdhUW9vcmxCRDVLQXhic2RKdk1mRXJkc1Qyb195S2ZCYkprWkdOMGI3eGY4NUROd2tZY3RTOFN3R0VnQm11d1FKcGVkM0pfYVlsUFhLLS1NaEdkbkhUajlZdzZ0V1hwODRTWnFmX3JtMkRfbi1IOFdCSmQtaUFnQUEiLCJ0aHJlZURTU2VydmVyVHJhbnNJRCI6ImYwNDc3MGUxLTAxODQtNDcwNS05ZjJmLWFlNjA2ZWZmNGJlZCJ9",
+                    "visibility.mode": "H"
+                }
+            };
+
+            form.launchAuthentication(authenticationRequest);
+        }
+
+    </script>
+
+</body>
+
+</html>

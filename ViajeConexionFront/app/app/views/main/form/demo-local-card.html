@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Carrito de Prueba - dev</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha512/0.8.0/sha512.min.js"></script>
+    <script src="/assets/web/1.0.0/sdk.js"></script>
+    <!-- <script src="https://qa-epago-pay-button2.storage.googleapis.com/web/1.0.0/sdk.js"></script> -->
+
+    <!-- <script src="https://songbirdstag.cardinalcommerce.com/cardinalcruise/v1/songbird.js"></script> -->
+    <script>
+        var DEFAULT_DATA = {
+            onBehalf: '',
+            // apiKey: '5725e76a-1dd4-448c-8530-f7b1f3eb368b',
+            apiKey: 'aaaa',
+            // signatureKey: 'DzW/HDawaiwZ@OShFbbAWmcx0c3Aw217',
+            signatureKey: 'cccc',
+            environment: 'local',
+            // version: '2',
+            currency: 'PEN',
+            amount: '10.1',
+            // processorCode: 'KASHIO',
+            paymentMethods: 'Tarjetas-Credito',
+            brands: 'VISA, MSCD, AMEX, DINC',
+            customerId: '10203040',
+            email: 'test@test.com'
+        }
+
+        function startPayment() {
+            var generateNumberOrder = (new Date()).getTime() + "";
+            var data = getData();
+            var apiKey = data.apiKey,
+                signatureKey = data.signatureKey,
+                onBehalf = data.onBehalf,
+                environment = data.environment,
+                // version = data.version,
+                currency = data.currency,
+                amount = data.amount,
+                customerId = data.customerId,
+                email = data.email,
+                processorCode = data.processorCode,
+                paymentMethods = data.paymentMethods.replace(/ /g, '').split(','),
+                brands = data.brands.replace(/ /g, '').split(',');
+            console.info({ brands: brands });
+            console.info('email', email);
+            var orderMinimalData = {
+                "order": {
+                    "number": generateNumberOrder,
+                    "amount": +amount,
+                    "discounts": 0,
+                    "taxes": 0,
+                    "fee": 0,
+                    "shippingAmount": 0,
+                    "dispatch": "HOME_DELIVERY",
+                    "country": {
+                        "code": "PER"
+                    },
+                    "currency": {
+                        "code": currency
+                    },
+                    "products": [
+                        {
+                            "name": "Frigobar",
+                            "quantity": 1,
+                            "unitAmount": +amount,
+                            "amount": +amount,
+                            "sku": "1020304005060",
+                            "category": "Electro",
+                            "discount": 0,
+                            "shipping": 0
+                        }
+                    ],
+                    "customer": {
+                        "identifier": customerId,
+                        "name": "Javier",
+                        "lastName": "Pérez",
+                        "address": {
+                            "country": "PER",
+                            "levels": [
+                                "LIMA",
+                                "LIMA",
+                                "SAN ISIDRO"
+                            ],
+                            "line1": "Av Carlos Ferreyros 180",
+                            "zip": "051014"
+                        },
+                        "email": email,
+                        "phone": "998910021",
+                        "document": {
+                            "type": "DNI",
+                            "number": "40000095"
+                        }
+                    },
+                    "metadata": [{
+                        "name": "TipoDoc",
+                        "value": "Factura"
+                    }, {
+                        "name": "NumDoc",
+                        "value": "001-00012345"
+                    }]
+                },
+                // "payment": {
+                //     "paymentCode": {
+                //         "processorCode": processorCode
+                //     }
+                // },
+                // "features": {
+                    // "registerFrequent": true,
+                    // "readonlyFields": ['cardholderName']
+                // },
+                "settings": {
+                    "paymentMethods": paymentMethods,
+                    "brands": brands,
+                    "language": "es_PE",
+                    "businessService": "WEB",
+                }
+            };
+
+            function generateSignature(identifier, orderData, signatureKey) {
+
+                var orderNumber = orderData.order.number,
+                    amount = orderData.order.amount,
+                    currencyCode = orderData.order.currency.code;
+
+                var signatureBase = identifier + orderNumber + currencyCode + amount + signatureKey;
+
+                var signature = sha512(signatureBase);
+                return signature;
+            }
+
+            var signatureKey = signatureKey;
+            var identifier = apiKey;
+            var signature = generateSignature(identifier, orderMinimalData, signatureKey);
+
+            var autheticationData = {
+                identifier: identifier,
+                signature: signature
+            }
+            if (onBehalf && onBehalf.trim().length) {
+                autheticationData.onBehalf = onBehalf;
+            }
+            var form = new Epago.Form({
+                authentication: autheticationData,
+                transaction: orderMinimalData,
+                environment: environment,
+                // version: version,
+                listeners: {
+                    afterPay: function (response) {
+                        console.info({ ecommerceCapureResponse: response });
+                    }
+                }
+            });
+            form.render('#cart-container');
+        }
+
+        function getData() {
+            var dataString = window.localStorage.getItem('data');
+            var data = null;
+            if (dataString) {
+                data = JSON.parse(dataString);
+            }
+            if (!data) {
+                data = DEFAULT_DATA
+            }
+            return data;
+        }
+
+        function setData(data) {
+            window.localStorage.setItem('data', JSON.stringify(data));
+        }
+
+        function startEdit() {
+            var data = getData();
+            console.info({ data: data });
+            for (var propertyName in data) {
+                var field = document.getElementById('data-' + propertyName);
+                if (field) {
+                    field.value = data[propertyName];
+                }
+            }
+            var editForm = document.getElementById('edit-form');
+            editForm.classList.add('active');
+        }
+
+        function editSave() {
+            var data = getData();
+            console.info({ data: data });
+            for (var propertyName in data) {
+                var field = document.getElementById('data-' + propertyName);
+                if (field) {
+                    data[propertyName] = field.value;
+                }
+            }
+            setData(data);
+            var editForm = document.getElementById('edit-form');
+            editForm.classList.remove('active');
+        }
+        function editCancel() {
+            var editForm = document.getElementById('edit-form');
+            editForm.classList.remove('active');
+        }
+    </script>
+    <style>
+        .background-circle {
+            position: fixed;
+            border-radius: 800px;
+            width: 800px;
+            height: 800px;
+            /* background: #ffbf87;
+            background: -moz-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: -webkit-linear-gradient(-90deg, #ffbf87 44%, #fa5e86 99%);
+            background: linear-gradient(180deg, #ffbf87 44%, #fa5e86 99%);
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffbf87', endColorstr='#fa5e86', GradientType=1); */
+            top: -446px;
+            left: -356px;
+            z-index: -1;
+        }
+
+        .btn-pay {
+            display: inline-block;
+            margin-left: 22px;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 315px;
+            box-sizing: border-box;
+        }
+
+        .btn-edit {
+            display: inline-block;
+            margin-top: 5px;
+            margin-left: -3px;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 48px;
+            padding: 15px;
+            box-sizing: border-box;
+
+        }
+
+        .btn-edit img {
+            fill: rgba(10, 10, 10, 0.88);
+            max-width: 100%;
+
+        }
+
+        .btn-edit-option {
+            display: inline-block;
+            margin-top: 5px;
+            text-align: center;
+            background-color: #94BA32;
+            color: rgba(10, 10, 10, 0.88);
+            font-size: 20px;
+            padding: 15px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+            width: calc(50% - 3px);
+        }
+
+        .edit-form {
+            display: none;
+            box-shadow: 1px 1px 30px rgba(0, 0, 0, 0.2);
+            width: 361px;
+            background-color: #FFFFFF;
+            border: 1px solid #94BA32;
+            left: 31px;
+            position: absolute;
+            top: 67px;
+            box-sizing: border-box;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            z-index: 99;
+        }
+
+        .field {
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .field label {
+            width: 100%;
+            display: inline-block;
+            padding: 5px;
+            box-sizing: border-box;
+            font-size: 12px;
+        }
+
+        .field input {
+            width: 100%;
+            display: inline-block;
+            padding: 7px;
+            box-sizing: border-box;
+        }
+
+        .edit-form.active {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-circle"></div>
+
+    <div onclick="javascript: startPayment();" class="btn-pay">Pagar</div>
+    <div class="btn-edit" onclick="javascript: startEdit();"><img src="./edit.svg" /></div>
+
+
+    <div id="cart-container" class="epago-container">
+
+
+    </div>
+    <div id="edit-form" class="edit-form">
+
+        <div class="field">
+            <label for="data-onBehalf">On Behalf</label>
+            <input id="data-onBehalf" />
+        </div>
+        <div class="field">
+            <label for="data-apiKey">API Key</label>
+            <input id="data-apiKey" />
+        </div>
+        <div class="field">
+            <label for="data-signatureKey">Signature Key</label>
+            <input id="data-signatureKey" />
+        </div>
+        <div class="field">
+            <label for="data-environment">Environment</label>
+            <input id="data-environment" />
+        </div>
+        <!-- <div class="field">
+            <label for="data-version">Version</label>
+            <input id="data-version" />
+        </div> -->
+        <div class="field">
+            <label for="data-currency">Currency</label>
+            <input id="data-currency" />
+        </div>
+        <div class="field">
+            <label for="data-amount">Amount</label>
+            <input id="data-amount" />
+        </div>
+        <div class="field">
+            <label for="data-customerId">CustomerID</label>
+            <input id="data-customerId" />
+        </div>
+        <div class="field">
+            <label for="data-email">Email</label>
+            <input id="data-email" />
+        </div>
+        <div class="field">
+            <label for="data-processorCode">Processor</label>
+            <input id="data-processorCode" />
+        </div>
+        <div class="field">
+            <label for="data-paymentMethods">Payment Methods</label>
+            <input id="data-paymentMethods" />
+        </div>
+        <div class="field">
+            <label for="data-brands">Brands</label>
+            <input id="data-brands" />
+        </div>
+        <div onclick="javascript: editSave();" class="btn-edit-option">Grabar</div>
+        <div onclick="javascript: editCancel();" class="btn-edit-option">Cancelar</div>
+    </div>
+</body>
+
+</html>

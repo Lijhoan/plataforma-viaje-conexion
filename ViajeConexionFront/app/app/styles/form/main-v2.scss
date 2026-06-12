@@ -1,0 +1,3552 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+div[epago-identifier="payment-wrapper"] *:focus {
+    outline: none;
+    outline-color: initial;
+}
+
+div[epago-identifier="payment-wrapper"] form {
+    margin: 0px;
+}
+
+div[epago-identifier="payment-wrapper"] * {
+    box-sizing: border-box;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels label[epago-identifier^="label-"] {
+    display: none !important;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels {
+    height: 380px;
+    min-width: 360px;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels:has([epago-container="section-form-installment"].visible),
+div[epago-identifier="payment-wrapper"].hide-input-labels:has([epago-container="section-form-installment"].visibleFull),
+div[epago-identifier="payment-wrapper"].hide-input-labels:has([epago-container="section-form-deferredInstallment"].visible),
+div[epago-identifier="payment-wrapper"].hide-input-labels:has([epago-container="section-form-deferredInstallment"].visibleFull) {
+    height: 400px;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels div[epago-container^="section-form-"] {
+    padding: 8px 0;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels div[epago-identifier="error-displayer-wrapper"] {
+    position: relative;
+    pointer-events: none;
+}
+div[epago-identifier="payment-wrapper"].hide-input-labels div[epago-identifier^="error-displayer-field"],
+div[epago-identifier="payment-wrapper"].hide-input-labels div[epago-identifier^="error-displayer-select"] {
+    position: relative;
+    margin-top: 4px;
+    height: auto;
+    min-height: 20px;
+    pointer-events: none;
+}
+
+div[epago-identifier="payment-wrapper"] {
+    max-width: 350px;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: normal;
+    font-family: var(--epago-typography, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Ubuntu, sans-serif);
+    position: relative;
+    height: 545px;
+    padding: 5px;
+}
+
+div[epago-identifier="payment-wrapper"] *,
+div[epago-identifier="payment-wrapper"] input,
+div[epago-identifier="payment-wrapper"] select,
+div[epago-identifier="payment-wrapper"] button,
+div[epago-identifier="payment-wrapper"] label,
+div[epago-identifier="payment-wrapper"] textarea {
+    font-family: var(--epago-typography, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Ubuntu, sans-serif) !important;
+}
+
+div[epago-container="clear-float"] {
+    clear: both;
+}
+
+div[epago-container="form"] {
+    border-radius: 10px;
+    color: #1A1A1A;
+}
+
+// Errores en fields & selects
+div[epago-identifier="error-displayer-wrapper"] {
+    position: absolute;
+    width: 97%;
+    margin: 0;
+    display: inline-flex;
+    margin-top: 1%;
+}
+
+div[epago-identifier="error-displayer-wrapper"]:not(:has([epago-identifier^="error-displayer-field"].visible)):not(:has([epago-identifier^="error-displayer-select"].visible)) {
+    display: none !important;
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+div[epago-identifier^="error-displayer-field"],
+div[epago-identifier^="error-displayer-select"] {
+    height: 23px;
+    font-size: 12px;
+}
+
+div[epago-identifier^="error-displayer-field"].visible,
+div[epago-identifier^="error-displayer-select"].visible {
+    color: #FE5656;
+    padding-left: 16px;
+    background-image: url(../../views/images/warning.svg);
+    background-repeat: no-repeat;
+    height: 16px;
+    width: 100%;
+    background-size: contain;
+}
+
+div[epago-container^="field-"].invalid-field,
+div[epago-container^="select-"].invalid-field {
+}
+
+// fields & selects
+div[epago-container^="field-"],
+div[epago-container^="select-"] {
+    position: relative;
+    border: 1px solid #7C7F88;
+    height: 56px;
+    margin: 0;
+    border-radius: 8px;
+}
+
+div[epago-container^="alert-"] {
+    position: relative;
+    margin: 0;
+    border-radius: 8px;
+    background-color: #ededed;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4B4D53;
+}
+
+div[epago-container^="field-"] input {
+    width: 100%;
+    height: 100%;
+    padding: 22px 0 0 15px;
+    font-size: 16px;
+    color: #4B4D53;
+    padding-bottom: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+div[epago-container^="field-"] label,
+div[epago-container^="select-"] label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px 0 0 15px;
+    font-size: 16px;
+    color: #9799A1;
+    pointer-events: none;
+    transition: .5s;
+}
+
+div[epago-container^="field-"] input:focus~label,
+div[epago-container^="field-"] input:valid~label,
+div[epago-container^="select-"] select:focus~label,
+div[epago-container^="select-"] select:valid~label {
+    top: -14px;
+    left: 0;
+    color: #9799A1;
+    font-size: 12px;
+    padding: 20px 0 0 15px;
+}
+
+div[epago-container^="select-"] select {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+div[epago-container^="select-"] select {
+    padding: 22px 0 0 15px;
+    width: 100%;
+    color: #626262;
+    font-size: 16px;
+    line-height: 19px;
+    font-weight: 400;
+    background-image: url(../../views/images/chevron-down.svg);
+    background-size: 24px;
+    background-repeat: no-repeat;
+    background-position: calc(100% - 10px) 18px;
+    border: none;
+}
+
+// scroll en el form
+div[epago-identifier="epago-body"] div[epago-container="form"] form {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 442px;
+}
+
+div[epago-identifier="payment-button"] {
+    text-align: center;
+    background-color: #00B0FF;
+    color: #fff;
+    font-size: 16px;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 40px;
+    font-weight: 700;
+}
+
+div[epago-identifier="payment-button"].disable {
+    background-color: #cccccc;
+    color: #666666;
+    pointer-events: none;
+}
+
+div[epago-identifier="payment-button"]:hover {
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+div[epago-identifier="loading"] {
+    width: 100vw !important;
+    height: 100vh !important;
+    // background-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 1);
+    position: fixed !important;
+    top: 0px !important;
+    left: 0px !important;
+    right: 0px !important;
+    bottom: 0px !important;
+    z-index: 900;
+    font: 400 13px / normal -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Ubuntu, sans-serif;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateZ(0) !important;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+// Cuando el loading está dentro del payment-wrapper, usar position absolute
+// El loading debe ocupar el 100% del wrapper, incluyendo el padding, para que el centrado sea igual al loading en el body
+div[epago-identifier="payment-wrapper"] div[epago-identifier="loading"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+// Deshabilitar interacciones con elementos del formulario cuando hay un loading mask visible
+div[epago-identifier="loading"] ~ *,
+div[epago-identifier="loading"] + * {
+    pointer-events: none;
+}
+
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="loading"]) {
+    input:not([data-epago-disabled-by-loading]),
+    button:not([data-epago-disabled-by-loading]),
+    select:not([data-epago-disabled-by-loading]),
+    textarea:not([data-epago-disabled-by-loading]) {
+        pointer-events: none;
+    }
+}
+
+div[epago-identifier="modal-layer"] {
+    width: 100vw !important;
+    height: 100vh !important;
+    // background-color: #fff;
+    background-color: rgba(255, 255, 255, 1);
+    // opacity: 1;
+    // transition: opacity .15s linear;
+    position: fixed !important;
+    top: 0px !important;
+    left: 0px !important;
+    right: 0px !important;
+    bottom: 0px !important;
+    z-index: 995;
+    font: 400 13px / normal -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Ubuntu, sans-serif;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateZ(0) !important;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+div[epago-identifier="loading"] .epago-loading-logos,
+div[epago-identifier="modal-layer"] .epago-loading-logos {
+    background-image: url(../../views/images/loading-logos.png);
+    background-repeat: no-repeat;
+    height: 70px;
+    width: 280px;
+    margin: 0 auto;
+    background-size: contain;
+    text-align: center;
+    padding: 80px 0 0 0;
+    position: relative;
+    flex-shrink: 0;
+    align-self: center;
+    box-sizing: border-box;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+div[epago-identifier="loading"] .epago-ellipsis,
+div[epago-identifier="modal-layer"] .epago-ellipsis {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin: 20px auto 0;
+    position: relative;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+div[epago-identifier="loading"] .epago-ellipsis div,
+div[epago-identifier="modal-layer"] .epago-ellipsis div {
+    position: absolute;
+    top: 27px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #E9B660;
+    animation-timing-function: cubic-bezier(0, 1, 1, 0);
+}
+
+div[epago-identifier="loading"] .epago-ellipsis div:nth-child(1),
+div[epago-identifier="modal-layer"] .epago-ellipsis div:nth-child(1) {
+    left: 6px;
+    animation: epago-ellipsis1 0.6s infinite;
+}
+
+div[epago-identifier="loading"] .epago-ellipsis div:nth-child(2),
+div[epago-identifier="modal-layer"] .epago-ellipsis div:nth-child(2) {
+    left: 6px;
+    animation: epago-ellipsis2 0.6s infinite;
+}
+
+div[epago-identifier="loading"] .epago-ellipsis div:nth-child(3),
+div[epago-identifier="modal-layer"] .epago-ellipsis div:nth-child(3) {
+    left: 26px;
+    animation: epago-ellipsis2 0.6s infinite;
+}
+
+div[epago-identifier="loading"] .epago-ellipsis div:nth-child(4),
+div[epago-identifier="modal-layer"] .epago-ellipsis div:nth-child(4) {
+    left: 45px;
+    animation: epago-ellipsis3 0.6s infinite;
+}
+
+@keyframes epago-ellipsis1 {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes epago-ellipsis3 {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(0);
+    }
+}
+
+@keyframes epago-ellipsis2 {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(19px, 0);
+    }
+}
+
+@keyframes hide-payment-form {
+    0% {
+        margin-left: 0%;
+        margin-right: 0%;
+    }
+
+    100% {
+        margin-left: -110%;
+        margin-right: 110%;
+    }
+}
+
+@keyframes show-response {
+    0% {
+        left: 100%;
+    }
+
+    100% {
+        left: 0%;
+    }
+}
+
+@keyframes show-challenge {
+    0% {
+        left: 100%;
+    }
+
+    100% {
+        left: 50%;
+    }
+}
+
+div[epago-identifier="payment-wrapper"].response-mode {
+    overflow: hidden;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"] {
+    border-radius: 5px;
+    height: 100%;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="title-value"] {
+    padding-top: 4px;
+    text-align: center;
+    font-size: 18px;
+    color: #1B1B1D;
+    font-weight: 700;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="title-value"].warning-title-red {
+    color: #F9423A;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="subtitle-value"] {
+    padding-top: 4px;
+    text-align: center;
+    font-size: 13px;
+    color: #4B4D53;
+    font-weight: 400;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="title-detail-operation"] {
+    padding-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: #4B4D53;
+    font-weight: 400;
+    display: inline-flex;
+    margin: 0 8px;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="title-detail-operation"] div[epago-identifier="image-detail-operation"] {
+    background-image: url(../../views/images/receipt.svg);
+    background-repeat: no-repeat;
+    height: 16px;
+    width: 16px;
+    margin: auto;
+    background-size: contain;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="title-detail-operation"] div[epago-identifier="detail-operation"] {
+    margin: 0 8px;
+    font-weight: 700;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode,
+div[epago-identifier="payment-wrapper"].appsretry-mode {
+    position: relative;
+}
+
+div[epago-identifier="payment-wrapper"].authenticate-mode {
+    overflow: hidden;
+}
+
+// Panel Agora en espera: más altura para que no haga falta scroll (prioridad sobre hide-pay-button)
+div[epago-identifier="payment-wrapper"].apps-mode.authenticate-mode {
+    min-height: 560px;
+    height: 560px;
+}
+
+div[epago-identifier="payment-wrapper"].authenticate-mode div[epago-identifier="payment-form-container"] {
+    margin-left: -110%;
+    margin-right: 110%;
+    -webkit-animation: hide-payment-form 0.4s ease-in-out both;
+    animation: hide-payment-form 0.4s ease-in-out both;
+}
+
+iframe[epago-identifier="payment-authentication-iframe"].standar {
+    top: 0px;
+    width: 250px;
+    height: 400px;
+    left: 0px;
+    border: 0px;
+}
+
+iframe[epago-identifier="payment-authentication-iframe"].bigizi {
+    top: 0px;
+    width: 500px;
+    height: 600px;
+    left: 0px;
+    border: 0px;
+}
+
+div[epago-identifier="payment-authentication-main-container"].authenticate-mode {
+    display: flex;
+    background-color: rgba(0, 0, 0, .6);
+}
+
+div[epago-identifier="payment-authentication-main-container"].response-mode {
+    display: none;
+}
+
+div[epago-identifier="payment-authentication-main-container"] {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+div[epago-identifier="payment-authentication-container"] {
+    padding: 0;
+    padding-top: 0px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 1000;
+    background-color: transparent;
+    background-clip: padding-box;
+    border: none;
+    border-radius: 0;
+    opacity: 1;
+    color: #243455 !important;
+}
+
+div[epago-identifier="payment-authentication-container"].standar {
+    transform: translate(-50%, -50%);
+    -webkit-animation: slide-down50 1s ease-out;
+    animation: slide-down50 1s ease-out;
+}
+
+div[epago-identifier="payment-authentication-container"].bigizi {
+    transform: translate(-50%, -50%);
+    -webkit-animation: slide-down20 1s ease-out;
+    animation: slide-down20 1s ease-out;
+}
+
+div[epago-identifier="payment-authentication-container"].cybersource {
+    transform: translate(-50%, -50%);
+    -webkit-animation: slide-down10px 1s ease-out;
+    animation: slide-down10px 1s ease-out;
+}
+
+div[epago-identifier="payment-authentication-container"].appstandar {
+    transform: translate(-50%, -50%);
+    -webkit-animation: slide-down10 1s ease-out;
+    animation: slide-down10 1s ease-out;
+}
+
+@keyframes slide-down50 {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate(-50%, -100%);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes slide-down20 {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate(-50%, -100%);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes slide-down10 {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate(-50%, -100%);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes slide-down10px {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(-100%);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(10px);
+    }
+}
+
+div[epago-identifier="payment-authentication-container"].authenticate-mode {
+    display: block;
+}
+
+@media screen and (max-height: 610px) and (min-width: 1000px) {
+    div[epago-identifier="payment-authentication-container"] {
+        padding: 20px;
+    }
+
+    div[epago-identifier="payment-authentication-container"].standar {
+        transform: translate(0, 20%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].bigizi {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    iframe[epago-identifier="payment-authentication-iframe"].bigizi {
+        top: 0px;
+        width: 600px;
+        height: 400px;
+        left: 0px;
+        border: 0px;
+    }
+
+    div[epago-identifier="payment-authentication-container"].cybersource {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].appstandar {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+}
+
+@media screen and (max-height: 810px) and (min-width: 1000px) {
+    div[epago-identifier="payment-authentication-container"].standar {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].bigizi {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].cybersource {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].appstandar {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+}
+
+@media screen and (max-width: 610px) {
+    div[epago-identifier="payment-authentication-container"] {
+        padding: 20px;
+    }
+
+    div[epago-identifier="payment-authentication-container"].standar {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].bigizi {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    iframe[epago-identifier="payment-authentication-iframe"].bigizi {
+        top: 0px;
+        width: 310px;
+        height: 600px;
+        left: 0px;
+        border: 0px;
+    }
+
+    div[epago-identifier="payment-authentication-container"].cybersource {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    div[epago-identifier="payment-authentication-container"].appstandar {
+        transform: translate(-50%, -50%);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+}
+
+div[epago-identifier="payment-authentication-container"].response-mode {
+    display: none;
+}
+
+div[epago-identifier="loading"].loading-dark {
+    // background-color: rgba(0, 0, 0, .5);
+    background-color: rgba(255, 255, 255, 1);
+    z-index: 991;
+}
+
+div[epago-identifier="payment-close-modal-button"] {
+    display: none !important;
+    pointer-events: none;
+}
+
+/* Inicio de formulario */
+div[epago-container^="section-"] {
+    padding: 8px 0;
+    float: left;
+    width: 100%;
+    display: inline-block;
+}
+
+div[epago-container^="field-"] input::placeholder {
+    opacity: 0.5 !important;
+    background-color: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    color: #626262 !important;
+    height: 40px !important;
+    font-size: 15px !important;
+    text-align: left !important;
+}
+
+div[epago-container^="field-"] input,
+div[epago-container^="select-"] select {
+    border-radius: 6px;
+}
+
+/* Fin de formulario */
+
+/* Inicio de personalizaciones de campos */
+// Método de pago
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-paymentmethod"] {
+    display: none;
+}
+
+div[epago-container^="section-"] div[epago-container^="header-"] {
+    display: inline-flex;
+    width: 100%;
+    padding: 0px 5px 10px 5px;
+    border-bottom: 1px solid #E7E8E9;
+}
+
+div[epago-container^="section-"] div[epago-container^="header-"] div[epago-identifier="payment-method"] {
+    padding-top: 5px;
+    color: #333;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+// div[epago-container^="section-"] div[epago-container^="header-"] 
+div[epago-identifier="image-payment-method"] {
+    background-image: url(../../views/images/PAYMENT_METHOD.svg);
+    height: 28px;
+    width: 42px;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    position: absolute;
+    right: 5px;
+}
+
+div[epago-identifier="image-payment-method"] {
+    background-image: url(../../views/images/AGORAWEB.svg);
+    width: 72px;
+}
+
+// div[epago-identifier="image-payment-method"].agorapay-tohpay {
+//     background-image: url(../../views/images/agorapay-tohpay.png);
+//     width: 72px;
+// }
+div[epago-identifier="image-payment-method"].Tarjetas-INTERBANK {
+    background-image: url(../../views/images/Tarjetas-INTERBANK.png);
+    width: 72px;
+}
+
+div[epago-identifier="image-payment-method"].Tarjeta-Oh-Visa {
+    background-image: url(../../views/images/Tarjeta-Oh-Visa.png);
+    width: 72px;
+}
+
+div[epago-identifier="image-payment-method"].Tarjeta-Oh {
+    background-image: url(../../views/images/Tarjeta-Oh.png);
+    width: 72px;
+}
+
+div[epago-identifier="image-payment-method"].tarjetas_credito_debito {
+    background-image: url(../../views/images/Tarjetas-Credito-Debito.png);
+    width: 72px;
+}
+
+// AGORAWEB
+div[epago-container="form"] div[epago-container="section-app-documenttype"],
+div[epago-container="form"] div[epago-container="section-app-documentnumber"] {
+    width: 50%;
+}
+
+div[epago-container="form"] div[epago-container="section-app-documenttype"] {
+    padding-right: 8px;
+}
+
+div[epago-container="form"] div[epago-container="section-app-documentnumber"] {
+    padding-left: 8px;
+}
+
+// CARDS
+// Lista de tarjetas
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-cardlist"] {
+    display: none;
+}
+
+div[epago-container="section-form-cardlist"].visible {
+    display: block;
+}
+
+div[epago-container="section-form-cardlist"].hidden {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardlist"] div[epago-container="select-card-list"] {
+    border: none;
+    position: static;
+    margin-top: 16px;
+}
+
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardlist"] div[epago-container="select-card-list"] select:valid~label {
+    display: none
+}
+
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardlist"] div[epago-container="select-card-list"] select:disabled~label {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardlist"] div[epago-container="select-card-list"] select:disabled {
+    color: #4B4D53;
+    opacity: 1;
+    padding-left: 27px;
+}
+
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardlist"] div[epago-container="select-card-list"] select {
+    background-image: none;
+}
+
+// numero de tarjeta
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardnumber"] {
+    display: none;
+}
+
+div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] input {
+    padding-left: 50px;
+}
+
+div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] label {
+    padding-left: 50px;
+}
+
+div[epago-container="field-card-number"] input:focus~label,
+div[epago-container="field-card-number"] input:valid~label {
+    padding-left: 15px;
+}
+
+div[epago-container="field-card-number"] input:placeholder-shown~label {
+    display: none;
+}
+
+// tarjetahabiente
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-cardholder"] {
+    display: none
+}
+
+// fecha de expiracion
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-expirationdate"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-expirationdate"],
+div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-form-expirationdate"] {
+    width: 50%;
+    padding-right: 4px;
+}
+
+// cvv2
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-securitycode"],
+div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-form-securitycode"] {
+    width: 50%;
+    padding-left: 4px;
+}
+
+// check guardar tarjeta
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-savecard"],
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-container="form"] div[epago-container="section-form-savecard"] {
+    display: none
+}
+
+// planes y cuotas
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-installment"],
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-deferredInstallment"] {
+    display: none;
+}
+
+div[epago-container="section-form-installment"],
+div[epago-container="section-form-deferredInstallment"] {
+    display: none;
+}
+
+div[epago-container="section-form-installment"].visible,
+div[epago-container="section-form-deferredInstallment"].visible {
+    display: block;
+}
+
+div[epago-container="section-form-installment"].visibleFull,
+div[epago-container="section-form-deferredInstallment"].visibleFull {
+    display: block;
+}
+
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] {
+    display: flex !important;
+    gap: 0;
+    width: 100% !important;
+    float: left;
+    flex-wrap: nowrap;
+    padding: 8px 0;
+}
+
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"]:not(:has([epago-container="section-form-installment"].visible)):not(:has([epago-container="section-form-installment"].visibleFull)):not(:has([epago-container="section-form-deferredInstallment"].visible)):not(:has([epago-container="section-form-deferredInstallment"].visibleFull)) {
+    display: none !important;
+    padding: 0;
+    margin: 0;
+}
+
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-installment"],
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-deferredInstallment"] {
+    flex: 0 0 50% !important;
+    display: none;
+    float: none !important;
+    width: 50% !important;
+    padding: 8px 0;
+    box-sizing: border-box;
+}
+
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-installment"].visible,
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-deferredInstallment"].visible {
+    display: flex !important;
+    flex-direction: column;
+}
+
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-installment"].visibleFull,
+div[epago-container="form"] div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-deferredInstallment"].visibleFull {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column;
+}
+
+// check guardar tarjeta
+div[epago-container="section-form-savecard"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-form-savecard"].visible {
+    display: block;
+}
+
+div[epago-container="section-form-savecard"] div[epago-container="field-card-savecard"] {
+    border: none;
+    height: 16px;
+}
+
+div[epago-container="section-form-savecard"] div[epago-container="field-card-savecard"] label {
+    padding: 18px 0 0 32px;
+    color: #4B4D53;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+div[epago-container^="field-"] input[type="checkbox"] {
+    -webkit-appearance: none;
+    background-color: transparent;
+    border: 1px solid #d6d6d6;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+    padding: 9px;
+    border-radius: 6px;
+    display: inline-block;
+    position: relative;
+    height: 10px;
+    width: 10px;
+    margin: 0;
+}
+
+div[epago-container^="field-"] input[type="checkbox"]:active div[epago-container^="field-"] input[type="checkbox"]:checked:active {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+div[epago-container^="field-"] input[type="checkbox"]:checked {
+    background-color: #00B0FF;
+    border: 1px solid #d6d6d6;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05), inset 15px 10px -12px rgba(255, 255, 255, 0.1);
+    color: #d6d6d6;
+}
+
+div[epago-container^="field-"] input[type="checkbox"]:checked:after {
+    content: '\2714';
+    font-size: 13px;
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    color: #fff;
+}
+
+// mensaje info en formulario
+div[epago-container="section-form-alert"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-alert"] {
+    display: block;
+}
+
+// botones
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container^="section-back-button"],
+div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container^="section-back-button"] {
+    display: none;
+}
+
+div[epago-container^="section-back-button"] {
+    height: 56px;
+    margin-top: -160px;
+}
+
+div[epago-container^="section-back-button"] div[epago-identifier="back-button"] {
+    background-image: url(../../views/images/chevron-left.svg);
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 0 -2px;
+    margin-top: 8px;
+    color: #00B0FF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 700;
+    text-align: start;
+    padding: 0 5px 8px 22px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-delete-button"],
+div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-delete-button"] {
+    display: none;
+}
+
+div[epago-container="section-delete-button"] {
+    height: 56px;
+    margin-top: -129px;
+}
+
+div[epago-container="section-delete-button"] div[epago-identifier="delete-button"] {
+    margin-top: 8px;
+    color: #00B0FF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 700;
+    text-align: end;
+}
+
+div[epago-container="section-delete-button"] div[epago-identifier="delete-button"]:hover {
+    // box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    color: #43bfef;
+    text-decoration: underline #43bfef;
+}
+
+div[epago-container^="section-card-button"] {
+    padding: 8px 0;
+    width: 97.5%;
+    position: absolute;
+    bottom: 57px;
+}
+/* ── Banner "Datos incompletos" ── */
+div[epago-identifier="payment-form-container"] div[epago-identifier="incomplete-data-banner"] {
+    display: none;
+    position: absolute;
+    bottom: 129px;
+    left: 5px;
+    right: 5px;
+    padding: 10px 14px;
+    border: 1px solid #E24B4A;
+    border-radius: 8px;
+    background-color: #fff5f5;
+    color: #E24B4A;
+    font-size: 13px;
+    font-weight: 500;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+    box-sizing: border-box;
+}
+div[epago-identifier="payment-form-container"] div[epago-identifier="incomplete-data-banner"][style*="flex"] {
+    display: flex !important;
+}
+
+
+// Ajuste para evitar solapamiento con cartel informativo
+div[epago-identifier="epago-body"].VALIDATE div[epago-container^="section-card-button"] {
+    bottom: 45px;
+}
+
+/* Fin de personalizaciones de campos */
+
+/* Inicio de check de respuesta */
+div[epago-identifier="payment-response-container"] div[epago-container="response-icon"] {
+    padding: 10px 0;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].success div[epago-container="response-icon"] div[epago-identifier="checkmark-icon"],
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].pending div[epago-container="response-icon"] div[epago-identifier="checkmark-icon"] {
+    background-image: url(../../views/images/sucess.svg);
+    background-repeat: no-repeat;
+    height: 48px;
+    width: 48px;
+    margin: auto;
+    background-size: contain;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].warning div[epago-container="response-icon"] div[epago-identifier="checkmark-icon"],
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].error div[epago-container="response-icon"] div[epago-identifier="checkmark-icon"] {
+    background-image: url(../../views/images/error.svg);
+    background-repeat: no-repeat;
+    height: 48px;
+    width: 48px;
+    margin: auto;
+    background-size: contain;
+}
+
+/* Fin de check de respuesta */
+
+/* Inicio de campos de respuesta */
+div[epago-container="fieldItem-response"].hidden {
+    display: none;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="fieldlist-response"] {
+    font-size: 13px;
+    padding: 8px 8px 16px 8px;
+    margin: 8px;
+    color: #4B4D53;
+    border-radius: 8px;
+    text-align: left;
+    background-color: #EDEDED;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="fieldItem-response"] {
+    margin: auto;
+    font-size: 13px;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="fieldLabel-response"] {
+    text-align: justify;
+    font-weight: 700;
+    padding: 4px 0;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="fieldValue-response"] {
+    text-align: justify;
+    font-weight: 400;
+    padding: 4px 0;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container^="section-card-button"] {
+    padding: 8px 0;
+    width: 97.5%;
+    position: absolute;
+    bottom: 57px;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="section-card-button"] {
+    display: block;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"] div[epago-identifier="action-button"] {
+    margin-top: 10px;
+    text-align: center;
+    background-color: #43bfef;
+    color: #030405;
+    font-size: 16px;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"] div[epago-identifier="action-button"]:hover {
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].error div[epago-container="fieldlist-response"] {
+    display: none;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].warning div[epago-container="fieldlist-response"] {
+    border: none;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="denial-reason-container"] {
+    margin: 15px 20px;
+    padding: 16px;
+    background-color: #EDEDED;
+    border-radius: 8px;
+    text-align: left;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="denial-reason-value"] {
+    font-size: 13px;
+    color: #1A1A1A;
+    font-weight: bold;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-container="fieldItem-response"].hidden {
+    display: none;
+}
+
+div[epago-identifier="payment-response-container"] div[epago-identifier="response-wrapper"].error div[epago-container="title-detail-operation"] {
+    display: none;
+}
+
+/* Fin de campos de respuesta */
+
+/* Inicio de footer */
+div[epago-identifier="epago-footer"] {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    left: 0;
+    padding: 5px;
+}
+
+div[epago-identifier="epago-footer"] {
+    display: flex;
+}
+
+div[epago-identifier="footer-left"] {
+    width: 50%;
+}
+
+div[epago-identifier="footer-right"] {
+    width: 50%;
+}
+
+div[epago-identifier="section-text"] {
+    font-size: 6px;
+    font-weight: 800;
+    padding-bottom: 4px;
+}
+
+div[epago-identifier="footer-left"] div[epago-container="logo-container"] {
+    justify-content: start;
+    float: left;
+}
+
+div[epago-identifier="footer-right"] div[epago-container="logo-container"] {
+    justify-content: end;
+    float: right;
+}
+
+div[epago-container="logo-container"] {
+    display: flex;
+}
+
+div[epago-identifier="logo-epago"] {
+    background-image: url(../../views/images/EPAGO.svg);
+    background-repeat: no-repeat;
+    height: 15px;
+    width: 50px;
+}
+
+div[epago-identifier="logo-partner"].KUSHKI {
+    background-image: url(../../views/images/KUSHKI.svg);
+    background-repeat: no-repeat;
+    height: 15px;
+    width: 65px;
+}
+
+div[epago-identifier="logo-pci"] {
+    background-image: url(../../views/images/pci.svg);
+    background-repeat: no-repeat;
+    height: 15px;
+    width: 40px;
+}
+
+/* Fin de footer */
+
+/* Inicio de imprimir */
+@media print {
+    div[epago-identifier="payment-response-container"].not-printable {
+        display: none;
+    }
+
+    div[epago-identifier="payment-response-container"].printable {
+        display: block;
+    }
+
+    div[epago-identifier="payment-response-container"] div[epago-container="section-card-button"].not-printable {
+        display: none;
+    }
+
+    div[epago-identifier="epago-footer"].not-printable {
+        display: none;
+    }
+}
+
+/* Fin de imprimir */
+
+/* Inicio de lista de métodos de pago */
+div[epago-identifier="payment-methods"] {
+    padding: 0;
+    height: 23rem;
+    overflow-y: auto;
+}
+
+div[epago-identifier="method-wrapper"] {
+    margin-bottom: 18px;
+}
+
+div[epago-identifier="method-container"] {
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    width: 100%;
+    // height: 80px;
+    height: 65px;
+    flex-direction: column;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding-left: 35px;
+}
+
+div[epago-identifier="method-processor"] div[epago-identifier="method-container"] div[epago-identifier="payment-method"] {
+    font-size: 12px;
+}
+
+div[epago-identifier="method-processor"] div[epago-identifier="method-container"] div[epago-identifier="image-payment-method"] {
+    margin-right: 5px;
+}
+
+div[epago-identifier="method-group"] {
+    label {
+        width: 100%;
+        display: block;
+        text-align: left;
+        color: #1a1a1a;
+        // color: #fff;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+        transition: color 200ms ease-in;
+        overflow: hidden;
+        border-radius: 6px;
+
+        &:before {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            content: '';
+            background-color: #00B0FF;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale3d(1, 1, 1);
+            transition: all 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+            opacity: 0;
+            z-index: -1;
+        }
+
+        &:after {
+            width: 18px;
+            height: 18px;
+            content: '';
+            border: 1px solid #D1D7DC;
+            background-color: #fff;
+            background-repeat: no-repeat;
+            background-position: -2px 0;
+            border-radius: 50%;
+            z-index: 2;
+            position: absolute;
+            // right: 15px;
+            left: 10px;
+            top: 53%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            transition: all 200ms ease-in;
+        }
+    }
+
+    input:checked~label {
+        color: #1a1a1a;
+        // color: #fff;
+
+        &:before {
+            transform: translate(-50%, -50%) scale3d(56, 56, 1);
+            opacity: 0.25;
+        }
+
+        &:after {
+            // background-color: #43bfef;
+            // border-color: #43bfef;
+            background-color: #43bfef;
+            content: '\2714';
+            // font-size: 14px;
+            font-size: 13px;
+            // color: #030405;
+            color: #fff;
+            text-align: center;
+            line-height: 19px;
+        }
+    }
+
+    input {
+        width: 32px;
+        height: 32px;
+        order: 1;
+        z-index: 2;
+        position: absolute;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        visibility: hidden;
+    }
+}
+
+div[epago-identifier="payment-methods-container"] div[epago-container^="section-card-button"] {
+    padding: 8px 0;
+    width: 97.5%;
+    position: absolute;
+    bottom: 57px;
+}
+
+div[epago-identifier="payment-methods-container"] div[epago-identifier="action-button"] {
+    margin-top: 10px;
+    text-align: center;
+    background-color: #43bfef;
+    color: #030405;
+    font-size: 16px;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+div[epago-identifier="payment-methods-container"] div[epago-identifier="continue-button"]:hover {
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+div[epago-identifier="payment-wrapper"] {
+    height: 525px;
+    min-width: 360px;
+}
+
+// Agora con hidePayButton: altura reducida (botón de pago externo)
+div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button {
+    height: 300px;
+    min-width: 360px;
+}
+
+// Panel Agora en espera: más altura para que no haga scroll (override cuando hay hide-pay-button)
+div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button.authenticate-mode {
+    height: 560px;
+    min-height: 560px;
+}
+
+// Aumentar altura del wrapper solo en modo VALIDATE para el cartel informativo
+div[epago-identifier="payment-wrapper"].cards-mode:has(div[epago-identifier="epago-body"].VALIDATE) {
+    height: 545px;
+}
+
+// hide-input-labels: prioridad sobre cards-mode (override altura cuando hidePayButton)
+div[epago-identifier="payment-wrapper"].hide-input-labels.cards-mode:has(div[epago-identifier="epago-body"].VALIDATE) {
+    height: 380px;
+}
+
+div[epago-identifier="payment-wrapper"].hide-input-labels.cards-mode:has(div[epago-identifier="epago-body"].VALIDATE):has([epago-container="section-form-installment"].visible),
+div[epago-identifier="payment-wrapper"].hide-input-labels.cards-mode:has(div[epago-identifier="epago-body"].VALIDATE):has([epago-container="section-form-installment"].visibleFull),
+div[epago-identifier="payment-wrapper"].hide-input-labels.cards-mode:has(div[epago-identifier="epago-body"].VALIDATE):has([epago-container="section-form-deferredInstallment"].visible),
+div[epago-identifier="payment-wrapper"].hide-input-labels.cards-mode:has(div[epago-identifier="epago-body"].VALIDATE):has([epago-container="section-form-deferredInstallment"].visibleFull) {
+    height: 400px;
+}
+
+div[epago-identifier="payment-methods-container"] {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    left: 100%;
+    padding: 5px;
+    opacity: 0;
+}
+
+div[epago-identifier="payment-form-container"] {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    left: 100%;
+    padding: 5px;
+    opacity: 0;
+}
+
+div[epago-identifier="payment-response-container"] {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    left: 100%;
+    padding: 5px;
+    opacity: 0;
+}
+
+@keyframes hide-left-form {
+    0% {
+        left: 0%;
+        opacity: 1;
+    }
+
+    100% {
+        left: -100%;
+        opacity: 0;
+    }
+}
+
+@keyframes show-left-form {
+    0% {
+        left: 100%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 0%;
+        opacity: 1;
+    }
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode {
+    overflow: hidden;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode-hide {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode div[epago-identifier="payment-methods-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-methods-container"] {
+    -webkit-animation: hide-left-form 0.4s ease-in-out both;
+    animation: hide-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-methods-container"] {
+    -webkit-animation: hide-left-form 0.4s ease-in-out both;
+    animation: hide-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-form-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-form-container"] {
+    -webkit-animation: hide-left-form 0.4s ease-in-out both;
+    animation: hide-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-response-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-response-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-response-container"] {
+    -webkit-animation: hide-left-form 0.4s ease-in-out both;
+    animation: hide-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-form-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode div[epago-identifier="payment-app-container"] {
+    -webkit-animation: show-left-form 0.4s ease-in-out both;
+    animation: show-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-app-container"] {
+    -webkit-animation: hide-left-form 0.4s ease-in-out both;
+    animation: hide-left-form 0.4s ease-in-out both;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode div[epago-identifier="payment-methods-container"] {
+    display: block;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-methods-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-methods-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-methods-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-methods-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode div[epago-identifier="payment-methods-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode div[epago-identifier="payment-form-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-form-container"] {
+    display: block;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-form-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-form-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-form-container"] {
+    display: block;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode div[epago-identifier="payment-form-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode div[epago-identifier="payment-response-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-response-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-response-container"] {
+    display: block;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-response-container"] {
+    display: block;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-response-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode div[epago-identifier="payment-response-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].methods-mode div[epago-identifier="payment-app-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cards-mode div[epago-identifier="payment-app-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].response-mode div[epago-identifier="payment-app-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].responsebank-mode div[epago-identifier="payment-app-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].cardsretry-mode div[epago-identifier="payment-app-container"] {
+    display: none;
+}
+
+div[epago-identifier="payment-wrapper"].apps-mode div[epago-identifier="payment-app-container"] {
+    display: block;
+}
+
+/* Fin de lista de métodos de pago */
+
+/* Inicio Pago en Banco */
+iframe[epago-identifier="payment-bank-iframe"].standar {
+    top: 0px;
+    width: 250px;
+    height: 400px;
+    left: 0px;
+    border: 0px;
+}
+
+iframe[epago-identifier="payment-bank-iframe"].bigizi {
+    top: 0px;
+    width: 500px;
+    height: 600px;
+    left: 0px;
+    border: 0px;
+}
+
+div[epago-identifier="payment-bank-main-container"].banks-mode {
+    display: flex;
+}
+
+div[epago-identifier="payment-bank-main-container"].response-mode {
+    display: none;
+}
+
+div[epago-identifier="payment-bank-main-container"] {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+div[epago-identifier="payment-bank-container"] {
+    padding: 25px;
+    top: 0;
+    position: absolute;
+    display: none;
+    z-index: 910;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: .3rem;
+    opacity: 1;
+}
+
+div[epago-identifier="payment-bank-container"].standar {
+    transform: translate(0, 50%);
+    -webkit-animation: slide-down50 1s ease-out;
+    animation: slide-down50 1s ease-out;
+}
+
+div[epago-identifier="payment-bank-container"].bigizi {
+    transform: translate(0, 20%);
+    -webkit-animation: slide-down20 1s ease-out;
+    animation: slide-down20 1s ease-out;
+}
+
+div[epago-identifier="payment-bank-container"].banks-mode {
+    display: block;
+}
+
+@media screen and (max-height: 610px) and (min-width: 1000px) {
+    div[epago-identifier="payment-bank-container"] {
+        padding: 20px;
+    }
+
+    div[epago-identifier="payment-bank-container"].standar {
+        transform: translate(0, 20%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-bank-container"].bigizi {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    iframe[epago-identifier="payment-bank-iframe"].bigizi {
+        top: 0px;
+        width: 600px;
+        height: 400px;
+        left: 0px;
+        border: 0px;
+    }
+}
+
+@media screen and (max-height: 810px) and (min-width: 1000px) {
+    div[epago-identifier="payment-bank-container"].standar {
+        transform: translate(0, 20%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-bank-container"].bigizi {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+}
+
+@media screen and (max-width: 610px) {
+    div[epago-identifier="payment-bank-container"] {
+        padding: 20px;
+    }
+
+    div[epago-identifier="payment-bank-container"].standar {
+        transform: translate(0, 20%);
+        -webkit-animation: slide-down20 1s ease-out;
+        animation: slide-down20 1s ease-out;
+    }
+
+    div[epago-identifier="payment-bank-container"].bigizi {
+        transform: translate(0, 10px);
+        -webkit-animation: slide-down10px 1s ease-out;
+        animation: slide-down10px 1s ease-out;
+    }
+
+    iframe[epago-identifier="payment-bank-iframe"].bigizi {
+        top: 0px;
+        width: 310px;
+        height: 600px;
+        left: 0px;
+        border: 0px;
+    }
+}
+
+div[epago-identifier="payment-bank-container"].response-mode {
+    display: none;
+}
+
+/* Fin Pago en Banco */
+
+/* Inicio Pago en App */
+div[epago-identifier="payment-app-container"] {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    left: 100%;
+    padding: 5px;
+    opacity: 0;
+}
+
+div[epago-identifier="payment-app-container"] div[epago-container^="section-card-button"] {
+    padding: 8px 0;
+    width: 97.5%;
+    position: absolute;
+    bottom: 57px;
+}
+
+div[epago-identifier="loading-message"] {
+    display: inline-block;
+    position: absolute;
+    top: calc(50% - 65px);
+    left: calc(50% - 135px);
+    color: #fff;
+    text-align: center;
+}
+
+div[epago-identifier="payment-authentication-container"].appstandar {
+    display: block;
+    padding: 0;
+    border-radius: 24px;
+    width: 420px;
+    height: auto;
+    overflow: visible;
+}
+
+div[epago-identifier="payment-authentication-container"].appstandar div[epago-identifier="payment-close-modal-button"] {
+    display: none !important;
+    pointer-events: none;
+}
+
+div[epago-identifier="payment-authentication-container"].appstandar div[epago-identifier="payment-cancel-modal-button"] {
+    font-family: var(--epago-typography, sans-serif);
+    position: absolute;
+    color: #00AEEF !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    width: 130px;
+    margin: auto;
+    text-align: center;
+    z-index: 10;
+}
+
+div[epago-identifier="payment-authentication-container"].appstandar div[epago-identifier="payment-authentication-message"] {
+    text-align: center;
+}
+
+/* Fin Pago en App */
+
+/* Inicio de Snackbar */
+div[epago-identifier="snackbar-displayer"] {
+    visibility: hidden;
+    margin-left: -200px;
+    background-color: #f55153; // white;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    color: #ffffff; // black;
+    text-align: center;
+    border-radius: 10px;
+    padding: 16px;
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    font-size: 12px;
+    width: 98%;
+    margin: auto;
+}
+
+div[epago-identifier="snackbar-displayer"].visible {
+    visibility: visible;
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 4.55s;
+    animation: fadein 0.5s, fadeout 0.5s 4.55s;
+}
+
+@-webkit-keyframes fadein {
+    from {
+        top: 0;
+        opacity: 0;
+    }
+
+    to {
+        top: 10px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadein {
+    from {
+        top: 0;
+        opacity: 0;
+    }
+
+    to {
+        top: 10px;
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes fadeout {
+    from {
+        top: 10px;
+        opacity: 1;
+    }
+
+    to {
+        top: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes fadeout {
+    from {
+        top: 10px;
+        opacity: 1;
+    }
+
+    to {
+        top: 0;
+        opacity: 0;
+    }
+}
+
+/* Fin de Snackbar */
+
+/* Inicio AgoraWeb Wait */
+div[epago-container="form-agoraweb-wait"] {
+    font-family: var(--epago-typography, sans-serif) !important;
+    color: #243455 !important;
+    width: 420px;
+    height: auto;
+    padding: 15px 20px 45px 20px;
+    box-shadow: 0 6px 22px -3px rgba(0,0,0,0.3);
+    background-color: #ffffff !important;
+    border-radius: 24px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+div[epago-container="wrapper-agoraweb-wait"] {
+    margin: 8px;
+}
+
+div[epago-container^="section-agoraweb-"] {
+    width: 100%;
+    padding-bottom: 12px;
+}
+
+div[epago-container="image-wrapper-agoraweb-wait"] {
+    padding-top: 10px
+}
+
+div[epago-container="image-agoraweb-wait"] {
+    background-image: url(../../views/images/LOGO_SIP.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 180px;
+    height: 90px;
+    margin: 0 auto;
+    margin-left: calc(50% - 80px);
+    padding-bottom: 12px;
+}
+
+div[epago-container="title-wrapper-agoraweb-wait"] {
+    width: 100%;
+    text-align: center;
+}
+
+div[epago-container="title-bold-agoraweb-wait"] {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 24px;
+    padding-bottom: 12px;
+    color: #243455 !important;
+}
+
+div[epago-container="title-regular-agoraweb-wait"] {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.3px;
+    color: #243455 !important;
+}
+
+div[epago-container="step-text-wrapper-agoraweb-wait"] div[epago-container="step-text-regular-agoraweb-wait"] {
+    font-size: 12px;
+    line-height: 18px;
+    color: #6678a1 !important;
+}
+
+div[epago-container="title-regular-agoraweb-wait"] *,
+div[epago-container="step-text-regular-agoraweb-wait"] * {
+    font-size: inherit !important;
+    font-family: inherit !important;
+    color: inherit !important;
+}
+
+div[epago-container="body-wrapper-agoraweb-wait"] {
+    border: 1.2px solid #f0f2f6;
+    border-radius: 16px;
+    height: 100%;
+    width: 100%;
+}
+
+div[epago-container="step-wrapper-agoraweb-wait"] {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px;
+}
+
+div[epago-container="step-logo-wrapper-agoraweb-wait"] {
+    width: 30px;
+    display: flex;
+    align-items: center;
+    padding-top: 2px;
+}
+
+div[epago-container="step-image-agoraweb-wait"] {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+    background-position: center;
+}
+
+div[epago-container="step-image-agoraweb-wait"].bell-image {
+    background-image: url(../../views/images/bell-ringing.svg);
+}
+
+div[epago-container="step-image-agoraweb-wait"].currency-image {
+    background-image: url(../../views/images/coin-sol.svg);
+}
+
+div[epago-container="step-image-agoraweb-wait"].check-image {
+    background-image: url(../../views/images/circle-check.svg);
+}
+
+div[epago-container="step-text-wrapper-agoraweb-wait"] div[epago-container="step-text-bold-agoraweb-wait"] {
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 4px;
+    color: #243455 !important;
+}
+
+div[epago-container="separator-agoraweb-wait"] {
+    border-top: 1px solid #f0f2f6;
+    height: 1px;
+    width: 330px;
+    width: calc(100%-10px);
+    margin: auto;
+}
+
+div[epago-identifier="payment-cancel-modal-button"] {
+    font-family: var(--epago-typography, sans-serif);
+    position: absolute;
+    color: #00AEEF !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    width: 110px;
+    margin: auto;
+    text-align: center;
+}
+
+div[epago-identifier="payment-cancel-modal-button"]:hover {
+    color: #009fd6 !important;
+    cursor: pointer;
+}
+
+/* Fin AgoraWeb Wait */
+
+/* Inicio eye icon */
+div[epago-identifier="eye-button"],
+div[epago-identifier="eye-button-savedcard"] {
+    position: absolute;
+    top: 32px;
+    right: 10px;
+}
+
+div[epago-identifier="eye-icon"].open,
+div[epago-identifier="eye-icon-savedcard"].open,
+div[epago-identifier="eye-icon"].close,
+div[epago-identifier="eye-icon-savedcard"].close {
+    background-image: none;
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    
+    svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+    }
+}
+
+/* Fin eye icon */
+
+/* Inicio cvv tooltip */
+div[epago-container="field-security-code"]:hover div[epago-identifier="tooltip-securitycode"],
+div[epago-container="field-security-code-savedcard"]:hover div[epago-identifier="tooltip-securitycode"] {
+    display: block;
+    position: absolute;
+    top: 50px;
+    right: 0px;
+    z-index: 1000;
+    width: 100px;
+    height: 70px;
+    border: 1px solid #43bfef;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+div[epago-container="field-security-code"] div[epago-identifier="tooltip-securitycode"],
+div[epago-container="field-security-code-savedcard"] div[epago-identifier="tooltip-securitycode"] {
+    display: none;
+    color: black;
+    background: white;
+}
+
+div[epago-identifier="tooltip-securitycode-text"] {
+    font-size: 10px;
+    padding: 4px;
+}
+
+div[epago-identifier="tooltip-securitycode-img"] {
+    background-image: url(../../views/images/Tarjeta_Trasera.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 58px;
+    height: 36px;
+    margin: 0 auto;
+    position: relative;
+    top: -12px;
+    right: -8px;
+}
+
+div[epago-identifier="tooltip-securitycode-img"].AMEX {
+    background-image: url(../../views/images/Amex_tarjeta.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 58px;
+    height: 36px;
+    margin: 0 auto;
+    position: relative;
+    top: -12px;
+    right: -8px;
+}
+
+/* Fin cvv tooltip */
+
+/* Inicio nuevo sprite de marcas como prefijo */
+div[epago-identifier="image-card-number"] {
+    background-image: url(../../views/images/card.svg);
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 0 6px;
+    margin: 12px 0 0 15px;
+    padding: 2px 0 0 26px;
+    font-size: 18px;
+    color: #9799A1;
+    position: absolute;
+}
+
+div[epago-identifier="image-card-number"].VISA,
+div[epago-identifier="image-savecard-number"].VISA {
+    background-image: url(../../views/images/VISA.svg);
+}
+
+div[epago-identifier="image-card-number"].MSCD,
+div[epago-identifier="image-savecard-number"].MSCD {
+    background-image: url(../../views/images/MSCD.svg);
+}
+
+div[epago-identifier="image-card-number"].AMEX,
+div[epago-identifier="image-savecard-number"].AMEX {
+    background-image: url(../../views/images/AMEX.svg);
+}
+
+div[epago-identifier="image-card-number"].DINC,
+div[epago-identifier="image-savecard-number"].DINC {
+    background-image: url(../../views/images/card.svg);
+}
+
+div[epago-identifier="image-savecard-number"] {
+    background-image: url(../../views/images/card.svg);
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 0 6px;
+    // margin: 16px 0 0 15px;
+    margin: 1px 0 0 2px;
+    padding: 2px 0 0 26px;
+    font-size: 18px;
+    color: #9799A1;
+    position: absolute;
+    height: 22px;
+}
+
+/* Fin nuevo sprite de marcas como prefijo */
+
+/* Inicio de vista de tarjeta virtual */
+div[epago-identifier="epago-body"].PAYMENT div[epago-identifier="card-viewer"],
+div[epago-identifier="epago-body"].PAYMENT-TOKEN div[epago-identifier="card-viewer"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] {
+    width: 192px;
+    height: 90px;
+    background: linear-gradient(#a63744, #191782);
+    border-radius: 10px;
+    color: #ffffff;
+    box-shadow: 1px 1px 30px rgb(0, 0, 0);
+    box-shadow: 1px 1px 30px rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgb(255, 255, 255);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    font-family: var(--epago-typography, "Inter", sans-serif);
+    z-index: 50;
+    position: relative;
+    margin: auto;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].VISA {
+    background: radial-gradient(#005aa7, #0c3883);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].MSCD {
+    background: linear-gradient(#ff5f01, #ec001b);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].AMEX {
+    background: radial-gradient(#c6e3c6, #82b187);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].DINC {
+    background: linear-gradient(#b1b1b1, #454545);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].INBK {
+    background: radial-gradient(#01a856, #015833);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].TAOH {
+    background: linear-gradient(#CD1719, #B30000);
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] {
+    background: #1F3D73 !important;
+}
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="card-brands"] {
+    display: flex;
+    float: inline-end;
+    margin: -4px -4px 0 0;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="card-brands"] div[epago-container="card-brands"] {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="securityCode"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="brandlogo"] {
+    background-image: url(../../views/images/synap_dark_sprite.png);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].VISA div[epago-container="brandlogo"] {
+    background-repeat: no-repeat;
+    background-color: #fff;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].MSCD div[epago-container="brandlogo"] {
+    background-position-y: -32px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].DINC div[epago-container="brandlogo"] {
+    background-repeat: no-repeat;
+    background-position-y: -64px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].AMEX div[epago-container="brandlogo"] {
+    background-repeat: no-repeat;
+    background-position-y: -96px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].AMEX div[epago-container="front"] div[epago-container="securityCode"] {
+    display: block;
+    right: 8px;
+    position: absolute;
+    top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.5;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].AMEX div[epago-container="back"] div[epago-container="securityCode"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] {
+    padding: 10px;
+    z-index: 100;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="chip"] {
+    float: left;
+    background-image: url(../../views/images/chip.png);
+    background-repeat: no-repeat;
+    height: 20px;
+    width: 30px;
+    background-size: contain;
+    margin: 2px 8px 0 0;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="brandlogo"] {
+    float: right;
+    width: 40px;
+    height: 32px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="cardnumber-wrapper"] {
+    font-size: 12px;
+    text-align: left;
+    letter-spacing: 2px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="cardnumber-value"] {
+    /*JMV*/
+    opacity: 0.5;
+    padding-top: 10px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="cardholder-name"] {
+    float: left;
+    width: 140px;
+    font-size: 8px;
+    padding-top: 16px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="cardholder-name"] div[epago-identifier="cardholder-name-label"] {
+    font-size: 8px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="cardholder-name"] div[epago-identifier="cardholdername-value"] {
+    opacity: 0.5;
+    padding-top: 2px;
+    text-transform: uppercase;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] {
+    float: left;
+    font-size: 8px;
+    width: calc(100% - 140px);
+    padding-top: 16px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] div[epago-identifier="monthyear-label"] {
+    text-align: left;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] div[epago-identifier="expirationdate-label"] {
+    float: left;
+    width: 40px;
+    font-size: 8px;
+    text-align: right;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] div[epago-identifier="expirationdate-value"] {
+    text-align: left;
+    font-size: 8px;
+    opacity: 0.5;
+    padding-top: 2px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-identifier="cardnumber-value"],
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="expiration-date"] div[epago-identifier="expirationdate-value"],
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-identifier="cardholdername-value"] {
+    transition: opacity 400ms linear
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="cardnumber-value"].selected,
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] div[epago-identifier="expirationdate-value"].selected,
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="cardholder-name"] div[epago-identifier="cardholdername-value"].selected,
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-identifier="securitycode-value"].selected,
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="securitycode-front-value"].selected {
+    opacity: 1;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"],
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"],
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="front"] * {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+    -webkit-transform: -webkit-rotateY (180deg);
+    z-index: 150;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] {
+    transform-style: preserve-3d;
+    transition: all 400ms linear;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"].reverse {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY (180deg);
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-container="stripe"] {
+    background: #1b1b1d;
+    width: 100%;
+    height: 26px;
+    margin-top: 10px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-container="signature"] {
+    width: 165px;
+    height: 26px;
+    background: #fff;
+    margin: 10px 14px 6px 14px;
+    float: left;
+    /* margin-left: 10px; */
+    border-radius: 4px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-container="securityCode"] {
+    float: inline-end;
+    width: calc(100% - 135px);
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    color: #9799a1;
+    margin-top: -32px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-container="chip"] {
+    float: left;
+    background-image: url(../../views/images/chip.png);
+    background-repeat: no-repeat;
+    height: 20px;
+    width: 30px;
+    background-size: contain;
+    margin: 2px 8px 0 14px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-container="synap"] {
+    width: calc(100% - 10px);
+    font-size: 6px;
+    margin-top: 2px;
+}
+
+// INICIO REVISAR
+div[epago-container="field-card-number"] div[epago-identifier="card-brands"] {
+    height: auto;
+    position: absolute;
+    width: auto;
+    right: 0px;
+    padding: 3px;
+    padding-right: 5px;
+}
+
+// FIN REVISAR
+div[epago-identifier="epago-body"].VALIDATE div[epago-identifier="card-viewer"] div[epago-container="back"] div[epago-identifier="card-brands"] {
+    height: auto;
+    width: auto;
+}
+
+@-webkit-keyframes hide-brand {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        width: 0px
+    }
+}
+
+@keyframes hide-brand {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        width: 0px
+    }
+}
+
+@-webkit-keyframes show-brand {
+    from {
+        opacity: 0;
+        width: 0px;
+    }
+
+    to {
+        opacity: 1;
+        width: 27px;
+    }
+}
+
+@keyframes show-brand {
+    from {
+        opacity: 0;
+        width: 0px;
+    }
+
+    to {
+        opacity: 1;
+        width: 27px;
+    }
+}
+
+div[epago-identifier="card-brands"] div[epago-container^="brand-"] {
+    width: 27px;
+    height: 30px;
+    float: left;
+    background-image: url(../../views/images/brands-dark.svg);
+    background-repeat: no-repeat;
+    margin-right: 1px;
+    visibility: visible;
+    opacity: 1;
+}
+
+div[epago-identifier="card-brands"] div[epago-container^="brand-"].disable {
+    display: none;
+}
+
+div[epago-identifier="card-brands"] div[epago-container^="brand-"].hidden {
+    -webkit-animation: hide-brand 1s ease-in-out both;
+    animation: hide-brand 1s ease-in-out both;
+}
+
+div[epago-identifier="card-brands"] div[epago-container^="brand-"].visible {
+    -webkit-animation: show-brand 1s ease-in-out both;
+    animation: show-brand 1s ease-in-out both;
+}
+
+div[epago-identifier="card-brands"] div[epago-container="brand-AMEX"] {
+    background-position-x: -166px;
+    background-position-y: -57px;
+}
+
+div[epago-identifier="card-brands"] div[epago-container="brand-DINC"] {
+    background-position-x: -85px;
+    background-position-y: -57px;
+}
+
+div[epago-identifier="card-brands"] div[epago-container="brand-MSCD"] {
+    background-position-x: -247px;
+    background-position-y: -57px;
+}
+
+div[epago-identifier="card-brands"] div[epago-container="brand-VISA"] {
+    background-position-x: -3px;
+    background-position-y: -57px;
+}
+
+/* ============================================
+   MEDIA QUERIES PARA RESPONSIVIDAD EN MOBILE
+   ============================================ */
+@media (max-width: 390px) {
+    div[epago-identifier="payment-wrapper"],
+    div[epago-identifier="payment-wrapper"].hide-input-labels,
+    div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button {
+        min-width: 290px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    div[epago-identifier="payment-wrapper"] {
+        min-height: 350px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button {
+        min-height: 300px;
+    }
+
+    div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button.authenticate-mode {
+        min-height: 560px;
+    }
+
+    div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"],
+    div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    div[epago-container="form"] div[epago-container^="section-form-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-expirationdate"],
+    div[epago-identifier="epago-body"].VALIDATE div[epago-container="form"] div[epago-container="section-form-securitycode"],
+    div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-form-expirationdate"],
+    div[epago-identifier="epago-body"].PAYMENT div[epago-container="form"] div[epago-container="section-form-securitycode"] {
+        width: 50% !important;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] {
+        position: relative;
+        min-width: 0;
+    }
+
+    div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] input {
+        padding-right: 50px;
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    div[epago-container="field-card-number"] div[epago-identifier="card-brands"] {
+        right: 4px;
+        padding-right: 2px;
+    }
+
+    div[epago-identifier="card-brands"] div[epago-container^="brand-"] {
+        width: 22px;
+        height: 24px;
+    }
+
+    div[epago-identifier="epago-footer"] {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        padding-left: 4px;
+        padding-right: 4px;
+        box-sizing: border-box;
+    }
+
+    div[epago-identifier="footer-left"],
+    div[epago-identifier="footer-right"] {
+        width: auto;
+        min-width: 0;
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    div[epago-identifier="footer-left"] div[epago-container="logo-container"],
+    div[epago-identifier="footer-right"] div[epago-container="logo-container"] {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    div[epago-identifier="logo-epago"] {
+        width: 40px;
+        height: 12px;
+        background-size: contain;
+    }
+
+    div[epago-identifier="logo-pci"] {
+        width: 32px;
+        height: 12px;
+        background-size: contain;
+    }
+
+    div[epago-container="form-agoraweb-wait"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    div[epago-container="wrapper-agoraweb-wait"] {
+        margin: 8px;
+    }
+
+    div[epago-container="separator-agoraweb-wait"] {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    div[epago-identifier="payment-wrapper"] {
+        min-height: 350px;
+        min-width: 20.625rem;
+    }
+}
+
+@media (max-width: 360px) {
+    div[epago-identifier="payment-wrapper"] {
+        min-height: 370px;
+        min-width: 290px;
+    }
+}
+
+@media (max-width: 295px) {
+    div[epago-container="form"] div[epago-container="section-form-securitycode"] {
+        margin-bottom: 0;
+    }
+}
+
+/* Viewport 290px: permitir que el wrapper encaje sin salirse (min-width 0 + padding mínimo) */
+@media (max-width: 343px) {
+    div[epago-identifier="payment-wrapper"],
+    div[epago-identifier="payment-wrapper"].hide-input-labels,
+    div[epago-identifier="payment-wrapper"].apps-mode.hide-pay-button {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        padding-left: 2px;
+        padding-right: 2px;
+        box-sizing: border-box;
+    }
+
+    div[epago-identifier="epago-footer"] {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    div[epago-container="field-card-number"] div[epago-identifier="card-brands"] {
+        right: 2px;
+        padding-right: 0;
+    }
+
+    div[epago-identifier="card-brands"] div[epago-container^="brand-"] {
+        width: 20px;
+        height: 22px;
+    }
+
+    div[epago-identifier="logo-epago"] {
+        width: 36px;
+        height: 11px;
+    }
+
+    div[epago-identifier="logo-pci"] {
+        width: 28px;
+        height: 11px;
+    }
+}
+
+/* ============================================
+   ESTILOS ESPECÍFICOS PARA FLUTTER CASE
+   ============================================ */
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] {
+    width: 280px !important;
+    height: 150px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 16px !important;
+    transform: none !important;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="form"] {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="form"] form {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="section-form-"] {
+    padding: 4px 0;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] {
+    border: none;
+    background: transparent;
+    min-height: 0;
+    transition: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"]:focus-within {
+    border: none;
+    box-shadow: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] input {
+    font-size: 14px;
+    color: #1A1A1A;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: manipulation;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    outline: none !important;
+    border: 1.5px solid #E0E0E0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    padding: 6px 10px 6px 15px !important;
+    min-height: 38px;
+    height: auto;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] input:focus {
+    border-color: #00B0FF !important;
+    box-shadow: 0 0 0 2px rgba(0, 176, 255, 0.15) !important;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] input::placeholder {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] input:focus::placeholder {
+    opacity: 0.5;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] input:not(:placeholder-shown)::placeholder {
+    opacity: 0;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container^="field-"] label {
+    position: static;
+    order: -1;
+    font-size: 12px;
+    color: #9799A1;
+    padding: 0 0 4px 0;
+    margin-bottom: 2px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-alias"] {
+    margin-bottom: 8px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="field-alias"] input::placeholder {
+    font-size: 14px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-expirationdate"],
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-securitycode"] {
+    width: 48%;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-expirationdate"] {
+    padding-right: 4px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-securitycode"] {
+    padding-left: 4px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="eye-icon"].open,
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="eye-icon-savedcard"].open,
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="eye-icon"].close,
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="eye-icon-savedcard"].close {
+    height: 10px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="image-card-number"] {
+    margin: 5px 0 0 15px;
+    top: 15px;
+}
+/* Mostrar label de card-number en integration-mode-1 (se oculta por regla base con placeholder-shown) */
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="field-card-number"] input:placeholder-shown ~ label {
+    display: block !important;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-card-button"] {
+    position: relative !important;
+    bottom: auto !important;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    float: none !important;
+    clear: both;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="payment-button"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #00B0FF 0%, #0091EA 100%);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0, 176, 255, 0.3);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="payment-button"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 176, 255, 0.4);
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="payment-button"].disable {
+    color: rgba(255, 255, 255, 0.7);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+// Mensaje informativo después del botón
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-alert"] {
+    width: 100%;
+    max-width: 320px;
+    margin: 16px auto 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+    clear: both;
+    display: block;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="alert-info"] {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #3c3f41;
+    text-align: center;
+}
+
+// Ocultar elementos no necesarios en integration-mode-1
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-paymentmethod"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-cardlist"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-container="section-form-cardholder"] {
+    display: block !important;
+}
+
+// Ajuste del wrapper para integration-mode-1
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="epago-body"].VALIDATE.integration-mode-1) {
+    height: auto;
+    min-height: 650px;
+    max-width: 380px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+// Asegurar que el loading mask dentro del wrapper ocupe el 100% del wrapper en integration-mode-1
+// Esto garantiza que el centrado sea igual al loading en el body
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="epago-body"].VALIDATE.integration-mode-1) div[epago-identifier="loading"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+// Ocultar footer en integration-mode-1
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 ~ div[epago-identifier="epago-footer"],
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="epago-body"].VALIDATE.integration-mode-1) div[epago-identifier="epago-footer"] {
+    display: none !important;
+}
+
+// Mejorar el espaciado del card-viewer en integration-mode-1
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] div[epago-container="front"] {
+    padding: 16px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-identifier="cardnumber-value"] {
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding-top: 15px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="cardholder-name"] {
+    font-size: 10px;
+    padding-top: 20px;
+}
+
+div[epago-identifier="epago-body"].VALIDATE.integration-mode-1 div[epago-identifier="card-viewer"] div[epago-container="front"] div[epago-container="expiration-date"] {
+    font-size: 10px;
+    padding-top: 20px;
+}
+
+// Estilos para integration-mode-1 sin VALIDATE (modo STANDAR u otros)
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="form"] {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;    
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="form"] form {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;    
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="section-form-"] {
+    padding: 4px 0;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) {
+    border: none;
+    background: transparent;
+    min-height: 0;
+    transition: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]):focus-within {
+    border: none;
+    box-shadow: none;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]):not([epago-container="field-card-number"]) input {
+    font-size: 14px;
+    color: #1A1A1A;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: manipulation;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    outline: none !important;
+    border: 1.5px solid #E0E0E0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    padding: 6px 10px 6px 15px !important;
+    min-height: 38px;;
+    height: auto;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) input:focus {
+    border-color: #00B0FF !important;
+    box-shadow: 0 0 0 2px rgba(0, 176, 255, 0.15) !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] input {
+    font-size: 14px;
+    color: #1A1A1A;
+    -webkit-user-select: text;
+    user-select: text;
+    outline: none !important;
+    border: 1.5px solid #E0E0E0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    padding: 6px 10px 6px 55px !important;
+    min-height: 38px;;
+    background-color: #FFFFFF;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-cardnumber"] div[epago-container="field-card-number"] input:focus {
+    border-color: #00B0FF !important;
+    box-shadow: 0 0 0 2px rgba(0, 176, 255, 0.15) !important;
+}
+
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) input::placeholder {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) input:focus::placeholder {
+    opacity: 0.5;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) input:not(:placeholder-shown)::placeholder {
+    opacity: 0;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="field-"]:not([epago-container="field-card-savecard"]) label {
+    position: static;
+    order: -1;
+    font-size: 12px;
+    color: #9799A1;
+    padding: 0 0 4px 0;
+    margin-bottom: 2px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Selects de cuotas: mismo estilo que inputs - label fuera arriba, select fino */
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="select-"] {
+    border: none !important;
+    background: transparent !important;
+    min-height: 0 !important;
+    height: auto !important;
+    transition: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="select-"]:focus-within {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="select-"] select {
+    font-size: 14px;
+    color: #1A1A1A;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: manipulation;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    outline: none !important;
+    border: 1.5px solid #E0E0E0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    min-height: 38px !important;
+    height: auto !important;
+    width: 100%;
+    background-color: #FFFFFF;
+    background-image: url(../../views/images/chevron-down.svg);
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 4px 36px 4px 15px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="select-"] select:focus {
+    border-color: #00B0FF !important;
+    box-shadow: 0 0 0 2px rgba(0, 176, 255, 0.15) !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container^="select-"] label {
+    position: static !important;
+    order: -1;
+    font-size: 12px;
+    color: #9799A1;
+    padding: 0 0 4px 0 !important;
+    margin: 0 0 2px 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+div[epago-container="section-form-alias"].visible {
+    display: block;
+}
+
+div[epago-container="section-form-alias"].hidden {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-alias"] {
+    margin-bottom: 8px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="field-alias"] input::placeholder {
+    font-size: 14px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-expirationdate"],
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-securitycode"] {
+    width: 48%;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-expirationdate"] {
+    padding-right: 4px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-securitycode"] {
+    padding-left: 4px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="eye-icon"].open,
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="eye-icon-savedcard"].open,
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="eye-icon"].close,
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="eye-icon-savedcard"].close {
+    height: 10px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="image-card-number"] {
+    margin: 5px 0 0 15px;
+    top: 15px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="field-card-number"] input:placeholder-shown ~ label {
+    display: block !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-installment"],
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-deferredInstallment"] {
+    padding: 0;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-installment"] {
+    padding-right: 4px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-installments-wrapper"] div[epago-container="section-form-deferredInstallment"] {
+    padding-left: 4px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-card-button"] {
+    position: relative !important;
+    bottom: auto !important;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="payment-button"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #00B0FF 0%, #0091EA 100%);
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    float: none !important;
+    clear: both;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="payment-button"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 176, 255, 0.4);
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-identifier="payment-button"].disable {
+    color: rgba(255, 255, 255, 0.7);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-alert"] {
+    display: none !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-alert"].hidden {
+    display: none !important;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-paymentmethod"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-cardlist"] {
+    display: none;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-cardholder"] {
+    display: block !important;
+}
+
+// Ajuste del wrapper para integration-mode-1 sin VALIDATE
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE)) {
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+// Ocultar footer en integration-mode-1 sin VALIDATE
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) ~ div[epago-identifier="epago-footer"],
+div[epago-identifier="payment-wrapper"]:has(div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE)) div[epago-identifier="epago-footer"] {
+    display: none !important;
+}
+
+// Estilos específicos para el checkbox de guardar tarjeta en integration-mode-1 sin VALIDATE
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="section-form-savecard"] {
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="field-card-savecard"] {
+    border: none !important;
+    border-radius: 0 !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    background-color: transparent !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="field-card-savecard"] input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+div[epago-identifier="epago-body"].integration-mode-1:not(.VALIDATE) div[epago-container="field-card-savecard"] label {
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #4B4D53 !important;
+    font-weight: 400;
+    cursor: pointer;
+    pointer-events: auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+/* Inicio banner internet-purchases-alert */
+div[epago-container="section-internet-purchases-alert"] {
+    padding: 5px 0;
+    float: left;
+    width: 100%;
+}
+
+div[epago-identifier="internet-purchases-alert"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #495057;
+    line-height: 1.4;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+/* Fin banner internet-purchases-alert */
+
+
+
+/* Inicio dynamic-cvv-hint */
+div[epago-container="section-form-cardnumber"] {
+    position: relative;
+    padding-bottom: 0px;
+}
+
+div[epago-container="section-form-cvv-hint"] {
+    padding: 0 0 4px 0;
+    width: 100%;
+    margin-top: 4px;
+    display: block;
+}
+
+div[epago-container="section-form-cardholder"] {
+    margin-top: 6px;
+}
+
+div[epago-container="section-form-savecard"].visible {
+    margin-bottom: 12px;
+}
+
+div[epago-identifier="dynamic-cvv-hint"] {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #495057;
+    line-height: 1.4;
+}
+
+div[epago-identifier="dynamic-cvv-hint"] svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+div[epago-identifier="dynamic-cvv-hint"] strong {
+    font-weight: 600;
+    color: #333;
+}
+/* Fin dynamic-cvv-hint */

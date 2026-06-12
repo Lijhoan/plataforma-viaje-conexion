@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Viaje Conexión | Blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- librerías -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+
+/* fondo */
+.vcb-bg {
+  background: linear-gradient(135deg, #256658, #000205);
+  padding-top: 110px;
+  padding-bottom: 90px;
+  color: #e2e8f0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* textos principales */
+.vcb-subtitle { font-size: .75rem; letter-spacing: 2px; color: #94a3b8; }
+.vcb-title { font-size: 2.2rem; font-weight: 700; color: #fff; }
+
+/* carrusel */
+.vcb-carousel { padding: 20px 0; }
+.vcb-carousel-item {
+  background: #169aac;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s;
+}
+.vcb-carousel-item:hover { transform: translateY(-5px); }
+
+.vcb-video-box {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+.vcb-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* contenido */
+.vcb-category {
+  display: inline-block;
+  background: rgba(255,140,0,0.15);
+  color: #ffae48;
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: .75rem;
+}
+
+.vcb-post-title { color: #fff; font-size: 1.1rem; font-weight: 600; }
+.vcb-post-text { color: #cbd5e1; font-size: .85rem; }
+
+/* footer */
+footer {
+  background: #08a0a0;
+}
+footer p, footer span, footer i { color: #cbd5e1; }
+
+/* para mantener footer abajo */
+body, html { height: 100%; }
+main {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+}
+.vcb-bg { flex: 1; }
+
+/* whatsapp */
+.btn-whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 22px;
+  padding: 14px 16px;
+  border-radius: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR UNIFICADA ============================================================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <span class="logo-circle me-2 d-inline-flex align-items-center justify-content-center">
+        <i class="bi bi-airplane-fill"></i>
+      </span>
+      Viaje<span class="text-brand">Conexión</span>
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+        <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+
+        <!-- carrito -->
+        <li class="nav-item">
+          <a class="nav-link carrito-link" href="carrito.html">
+            <i class="bi bi-cart3 me-1"></i>Carrito
+          </a>
+        </li>
+
+        <!-- SOLO ADMIN -->
+        <li class="nav-item d-none" id="adminNavItem">
+          <a class="nav-link" href="admin.html">Administración</a>
+        </li>
+
+        <!-- LOGIN / USUARIO -->
+        <li class="nav-item ms-lg-3 d-flex align-items-center">
+
+          <!-- Login -->
+          <button class="btn btn-outline-light btn-sm rounded-pill"
+                  id="btnLogin"
+                  data-bs-toggle="modal"
+                  data-bs-target="#loginModal">
+            <i class="bi bi-person-circle me-1"></i> Iniciar sesión
+          </button>
+
+          <!-- Texto usuario -->
+          <span class="text-white small ms-2 d-none" id="welcomeUserText"></span>
+
+          <!-- Logout -->
+          <button class="btn btn-danger btn-sm rounded-pill ms-2 d-none"
+                  id="btnLogout">
+            <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+          </button>
+
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- BLOG ================================================================= -->
+<section class="vcb-bg">
+  <div class="container">
+
+    <!-- encabezado -->
+    <p class="vcb-subtitle mb-1">BLOG</p>
+    <h2 class="vcb-title mb-3">Guía viajera</h2>
+    <p class="text-muted small mb-4" style="color:#94a3b8 !important;">
+      Consejos y recomendaciones para mejorar cada viaje.
+    </p>
+
+    <!-- carrusel -->
+    <div id="vcbCarouselBlogs" class="carousel slide vcb-carousel" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- item 1 -->
+        <div class="carousel-item active">
+          <div class="vcb-carousel-item mx-auto" style="max-width: 700px;">
+            <div class="vcb-video-box">
+              <video autoplay muted loop playsinline aria-label="Checklist">
+                <source src="assets/checklist.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="vcb-category">Tips</span>
+              <h5 class="vcb-post-title">Checklist para tu primer full day</h5>
+              <p class="vcb-post-text">
+                Lo esencial que debes llevar: ropa, documentos, hidratación y más.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- item 2 -->
+        <div class="carousel-item">
+          <div class="vcb-carousel-item mx-auto" style="max-width: 700px;">
+            <div class="vcb-video-box">
+              <video autoplay muted loop playsinline aria-label="Ahorro">
+                <source src="assets/ahorro.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="vcb-category">Finanzas</span>
+              <h5 class="vcb-post-title">Cómo viajar más gastando menos</h5>
+              <p class="vcb-post-text">
+                Aprende a organizar tus gastos y aprovechar ofertas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- item 3 -->
+        <div class="carousel-item">
+          <div class="vcb-carousel-item mx-auto" style="max-width: 700px;">
+            <div class="vcb-video-box">
+              <video autoplay muted loop playsinline aria-label="Fiestas">
+                <source src="assets/fiestas.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="vcb-category">Cultura</span>
+              <h5 class="vcb-post-title">Fiestas que no te puedes perder</h5>
+              <p class="vcb-post-text">
+                Celebraciones peruanas llenas de historia y tradición.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- controles -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#vcbCarouselBlogs" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#vcbCarouselBlogs" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER =============================================================== -->
+<footer class="py-4 text-white">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <p class="mb-0 small">© 2025 Viaje Conexión.</p>
+    <div class="d-flex align-items-center gap-3 small">
+      <span>Política de privacidad</span>
+      <span>Términos y condiciones</span>
+      <span class="social-icons">
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-instagram"></i>
+        <i class="bi bi-tiktok"></i>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/51955000000" class="btn btn-success rounded-circle btn-whatsapp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- MODAL LOGIN ========================================================== -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Iniciar Sesión</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="loginForm">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre de usuario</label>
+            <input type="text" id="loginUsername" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" id="loginEmail" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" id="loginPassword" class="form-control" required>
+          </div>
+
+          <div id="loginErrorMsg" class="text-danger small d-none">* Completa todos los campos</div>
+
+          <div class="d-grid mt-3">
+            <button class="btn btn-brand rounded-pill" type="submit">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer border-0">
+        <small class="text-muted">¿No tienes cuenta? Registro próximamente.</small>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS =============================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* =====================================================================
+   LOGIN / LOGOUT SISTEMA GLOBAL
+===================================================================== */
+function getUser(){ return JSON.parse(localStorage.getItem("usuario")) || null; }
+function saveUser(u){ localStorage.setItem("usuario", JSON.stringify(u)); }
+function logout(){ localStorage.removeItem("usuario"); location.reload(); }
+
+document.getElementById("loginForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+
+  const nombre = loginUsername.value.trim();
+  const email = loginEmail.value.trim();
+  const pass = loginPassword.value.trim();
+
+  if(!nombre || !email || !pass){
+    loginErrorMsg.classList.remove("d-none");
+    return;
+  }
+
+  const usuario = {
+    nombre,
+    email,
+    rol: email === "admin@admin.com" ? "admin" : "usuario"
+  };
+
+  saveUser(usuario);
+
+  bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+  setTimeout(()=> location.reload(), 300);
+});
+
+/* =====================================================================
+   NAVBAR ACTUALIZADA
+===================================================================== */
+function actualizarNavbar(){
+
+  const user = getUser();
+  const btnLogin = document.getElementById("btnLogin");
+  const btnLogout = document.getElementById("btnLogout");
+  const welcome = document.getElementById("welcomeUserText");
+  const adminNav = document.getElementById("adminNavItem");
+
+  if(user){
+    btnLogin.classList.add("d-none");
+    btnLogout.classList.remove("d-none");
+    welcome.classList.remove("d-none");
+    welcome.innerText = "Bienvenido, " + user.nombre;
+
+    if(user.rol === "admin"){
+      adminNav.classList.remove("d-none");
+    }
+
+    btnLogout.onclick = logout;
+
+  } else {
+    btnLogin.classList.remove("d-none");
+    btnLogout.classList.add("d-none");
+    welcome.classList.add("d-none");
+    adminNav.classList.add("d-none");
+  }
+}
+
+actualizarNavbar();
+</script>
+
+</body>
+</html>

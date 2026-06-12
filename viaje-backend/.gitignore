@@ -1,0 +1,4 @@
+node_modules/
+coverage/
+.envnode_modules
+.env
